@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remote Exam Guide | Kuwait University</title>
+    <meta name="description" content="Guide for using Respondus LockDown Browser and Proctorio for remote exams at Kuwait University">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.4/purify.min.js" integrity="sha512-wKhPCnIQbo7ICEIJPCT/YedFBGMnInA6MhyOhm84KPnMKVfxhJfjJBuIgTpCbEMsGZiQECkkaFr80JDOmBbBg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <style>
+        :root {
+            --ku-sky: #11ABE2;
+            --ku-sky-light: #e8f7fc;
+            --ku-sky-hover: #0d8ec0;
+            --ku-gold: #F7D81F;
+            --ku-gold-light: #fef9e0;
+            --ku-navy: #1F284E;
+            --ku-navy-light: #2a3668;
+            --ku-white: #FFFFFF;
+            --ku-black: #000000;
+            --ku-gray-50: #f9fafb;
+            --ku-gray-100: #f3f4f6;
+            --ku-gray-200: #e5e7eb;
+            --ku-gray-300: #d1d5db;
+            --ku-gray-500: #6b7280;
+            --ku-gray-600: #4b5563;
+            --ku-gray-700: #374151;
+            --ku-gray-800: #1f2937;
+            --ku-gray-900: #111827;
+            --radius: 12px;
+            --radius-sm: 8px;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--ku-gray-50);
+            color: var(--ku-gray-800);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .site-header {
+            background: var(--ku-white);
+            border-bottom: 3px solid var(--ku-sky);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 112px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .ku-logo {
+            height: 96px;
+            width: auto;
+            flex-shrink: 0;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .logo-text .uni-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--ku-navy);
+        }
+
+        .logo-text .page-name {
+            font-size: 13px;
+            color: var(--ku-gray-500);
+            font-weight: 500;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .lang-toggle {
+            display: flex;
+            background: var(--ku-gray-100);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--ku-gray-200);
+        }
+
+        .lang-btn {
+            padding: 6px 16px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--ku-gray-600);
+            transition: var(--transition);
+        }
+
+        .lang-btn.active {
+            background: var(--ku-sky);
+            color: var(--ku-white);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--ku-navy) 0%, var(--ku-navy-light) 50%, #1a3a6e 100%);
+            padding: 56px 24px 48px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -60%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(17,171,226,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -40%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(247,216,31,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(28px, 5vw, 42px);
+            font-weight: 800;
+            color: var(--ku-white);
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero h1 span {
+            color: var(--ku-gold);
+        }
+
+        .hero p {
+            font-size: clamp(15px, 2.5vw, 18px);
+            color: rgba(255,255,255,0.8);
+            max-width: 600px;
+            margin: 0 auto 32px;
+            font-weight: 400;
+        }
+
+        .tool-selector {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .tool-card {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.15);
+            border-radius: var(--radius);
+            padding: 20px 36px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            min-width: 200px;
+        }
+
+        .tool-card:hover {
+            background: rgba(255,255,255,0.14);
+            border-color: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+
+        .tool-card.active {
+            background: rgba(17,171,226,0.2);
+            border-color: var(--ku-sky);
+            box-shadow: 0 0 20px rgba(17,171,226,0.2);
+        }
+
+        .tool-card .tool-icon { font-size: 28px; margin-bottom: 8px; }
+        .tool-card .tool-name { font-size: 18px; font-weight: 700; color: var(--ku-white); }
+        .tool-card .tool-desc { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 24px 64px;
+        }
+
+        .role-tabs {
+            display: flex;
+            gap: 4px;
+            background: var(--ku-gray-100);
+            border-radius: var(--radius);
+            padding: 4px;
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+
+        .role-tab {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--ku-gray-600);
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .role-tab:hover { color: var(--ku-gray-800); }
+
+        .role-tab.active {
+            background: var(--ku-white);
+            color: var(--ku-navy);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .content-section.visible { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--ku-white);
+            border-radius: var(--radius);
+            border: 1px solid var(--ku-gray-200);
+            padding: 28px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--ku-sky);
+            transition: var(--transition);
+        }
+
+        .card:hover { box-shadow: var(--shadow-md); }
+        .card.gold-accent { border-left-color: var(--ku-gold); }
+        .card.navy-accent { border-left-color: var(--ku-navy); }
+        .card.warning-accent { border-left-color: #ef4444; }
+
+        .card h3 {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--ku-navy);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h3 .icon { font-size: 22px; flex-shrink: 0; }
+        .card p { color: var(--ku-gray-700); margin-bottom: 12px; font-size: 15px; }
+
+        .card ul, .card ol {
+            padding-left: 20px;
+            color: var(--ku-gray-700);
+            font-size: 15px;
+        }
+
+        [dir="rtl"] .card ul, [dir="rtl"] .card ol {
+            padding-left: 0;
+            padding-right: 20px;
+        }
+
+        .card li { margin-bottom: 8px; }
+        .card li strong { color: var(--ku-gray-900); }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .grid-2 .card { margin-bottom: 0; }
+
+        .steps { counter-reset: step; }
+
+        .step {
+            position: relative;
+            padding-left: 52px;
+            padding-bottom: 24px;
+            margin-bottom: 0;
+            border-left: 2px solid var(--ku-gray-200);
+            margin-left: 16px;
+        }
+
+        [dir="rtl"] .step {
+            padding-left: 0;
+            padding-right: 52px;
+            border-left: none;
+            border-right: 2px solid var(--ku-gray-200);
+            margin-left: 0;
+            margin-right: 16px;
+        }
+
+        .step:last-child { border-left-color: transparent; padding-bottom: 0; }
+        [dir="rtl"] .step:last-child { border-right-color: transparent; }
+
+        .step::before {
+            counter-increment: step;
+            content: counter(step);
+            position: absolute;
+            left: -15px;
+            top: 0;
+            width: 30px;
+            height: 30px;
+            background: var(--ku-sky);
+            color: var(--ku-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        [dir="rtl"] .step::before { left: auto; right: -15px; }
+
+        .step h4 { font-size: 16px; font-weight: 700; color: var(--ku-navy); margin-bottom: 6px; }
+        .step p { font-size: 14px; color: var(--ku-gray-600); }
+
+        .req-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 14px;
+        }
+
+        .req-table th {
+            background: var(--ku-navy);
+            color: var(--ku-white);
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        [dir="rtl"] .req-table th { text-align: right; }
+
+        .req-table td {
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--ku-gray-200);
+            color: var(--ku-gray-700);
+        }
+
+        .req-table tr:nth-child(even) td { background: var(--ku-gray-50); }
+
+        .faq-item {
+            border: 1px solid var(--ku-gray-200);
+            border-radius: var(--radius-sm);
+            margin-bottom: 8px;
+            overflow: hidden;
+            background: var(--ku-white);
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 16px 20px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--ku-navy);
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transition);
+        }
+
+        [dir="rtl"] .faq-question { text-align: right; }
+        .faq-question:hover { background: var(--ku-gray-50); }
+
+        .faq-question .arrow {
+            transition: transform 0.25s ease;
+            flex-shrink: 0;
+            font-size: 12px;
+            color: var(--ku-gray-500);
+        }
+
+        .faq-item.open .faq-question .arrow { transform: rotate(180deg); }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-answer-inner {
+            padding: 0 20px 16px;
+            font-size: 14px;
+            color: var(--ku-gray-600);
+            line-height: 1.8;
+        }
+
+        .alert {
+            padding: 16px 20px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .alert-info {
+            background: var(--ku-sky-light);
+            border: 1px solid rgba(17,171,226,0.2);
+            color: var(--ku-navy);
+        }
+
+        .alert-warning {
+            background: var(--ku-gold-light);
+            border: 1px solid rgba(247,216,31,0.3);
+            color: var(--ku-gray-800);
+        }
+
+        .alert-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+
+        .section-heading {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--ku-navy);
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--ku-gray-200);
+        }
+
+        .section-heading .sub {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--ku-gray-500);
+            margin-top: 4px;
+        }
+
+        .support-bar {
+            background: var(--ku-navy);
+            padding: 40px 24px;
+            text-align: center;
+        }
+
+        .support-bar-inner { max-width: 800px; margin: 0 auto; }
+        .support-bar h2 { color: var(--ku-white); font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+        .support-bar p { color: rgba(255,255,255,0.7); margin-bottom: 20px; font-size: 15px; }
+
+        .support-links {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .support-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 24px;
+            border-radius: 24px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .support-link.primary { background: var(--ku-sky); color: var(--ku-white); }
+        .support-link.primary:hover { background: var(--ku-sky-hover); }
+
+        .support-link.secondary {
+            background: rgba(255,255,255,0.1);
+            color: var(--ku-white);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .support-link.secondary:hover { background: rgba(255,255,255,0.18); }
+
+        .site-footer {
+            background: var(--ku-gray-100);
+            border-top: 1px solid var(--ku-gray-200);
+            padding: 24px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--ku-gray-500);
+        }
+
+        @media (max-width: 768px) {
+            .header-inner { height: 88px; }
+            .ku-logo { height: 72px; }
+            .logo-text .uni-name { font-size: 14px; }
+            .logo-text .page-name { font-size: 12px; }
+            .hero { padding: 40px 20px 36px; }
+            .tool-card { min-width: 160px; padding: 16px 24px; }
+            .tool-card .tool-name { font-size: 16px; }
+            .main-content { padding: 28px 16px 48px; }
+            .role-tabs { max-width: 100%; }
+            .card { padding: 20px; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .step { padding-left: 44px; margin-left: 12px; }
+            [dir="rtl"] .step { padding-right: 44px; margin-right: 12px; }
+        }
+
+        [dir="rtl"] { text-align: right; }
+
+        [dir="rtl"] .card {
+            border-left: 1px solid var(--ku-gray-200);
+            border-right: 4px solid var(--ku-sky);
+        }
+
+        [dir="rtl"] .card.gold-accent { border-right-color: var(--ku-gold); }
+        [dir="rtl"] .card.navy-accent { border-right-color: var(--ku-navy); }
+        [dir="rtl"] .card.warning-accent { border-right-color: #ef4444; }
+
+        /* ===== FIGURES & ILLUSTRATIONS ===== */
+        .fig {
+            margin: 20px 0;
+            background: var(--ku-white);
+            border: 1px solid var(--ku-gray-200);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .fig-img {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--ku-gray-50);
+            padding: 24px;
+            min-height: 160px;
+        }
+
+        .fig-img img {
+            max-width: 100%;
+            height: auto;
+            border-radius: var(--radius-sm);
+        }
+
+        .fig-img svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .fig-caption {
+            padding: 12px 20px;
+            font-size: 13px;
+            color: var(--ku-gray-600);
+            border-top: 1px solid var(--ku-gray-200);
+            line-height: 1.5;
+        }
+
+        .fig-caption strong { color: var(--ku-navy); }
+
+        /* Screenshot placeholder */
+        .fig-placeholder {
+            background: repeating-linear-gradient(
+                45deg,
+                var(--ku-gray-50),
+                var(--ku-gray-50) 10px,
+                var(--ku-gray-100) 10px,
+                var(--ku-gray-100) 20px
+            );
+            border: 2px dashed var(--ku-gray-300);
+            border-radius: var(--radius-sm);
+            padding: 32px 24px;
+            text-align: center;
+            color: var(--ku-gray-500);
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .fig-placeholder .ph-icon { font-size: 32px; opacity: 0.5; }
+        .fig-placeholder .ph-label { font-size: 14px; font-weight: 600; color: var(--ku-gray-600); }
+        .fig-placeholder .ph-hint { font-size: 12px; max-width: 320px; }
+        .fig-placeholder .ph-file {
+            font-size: 11px;
+            font-family: monospace;
+            background: var(--ku-gray-200);
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-top: 4px;
+        }
+
+        .fig-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .fig-row .fig { margin: 0; }
+
+        @media print {
+            .site-header, .hero, .role-tabs, .support-bar { display: none; }
+            .content-section { display: block !important; }
+            .card { break-inside: avoid; }
+            .fig-placeholder { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <div class="logo-area">
+            <img src="ku-logo.png" alt="Kuwait University" class="ku-logo">
+            <div class="logo-text">
+                <span class="uni-name" data-en="Kuwait University" data-ar="جامعة الكويت">Kuwait University</span>
+                <span class="page-name" data-en="Remote Exam Guide" data-ar="دليل الاختبارات عن بُعد">Remote Exam Guide</span>
+            </div>
+        </div>
+        <div class="header-actions">
+            <div class="lang-toggle">
+                <button class="lang-btn active" onclick="setLang('en')">English</button>
+                <button class="lang-btn" onclick="setLang('ar')">العربية</button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-inner">
+        <h1 data-en="Remote Exam &lt;span&gt;Proctoring Guide&lt;/span&gt;" data-ar="دليل &lt;span&gt;المراقبة الإلكترونية&lt;/span&gt; للاختبارات">Remote Exam <span>Proctoring Guide</span></h1>
+        <p data-en="Everything you need to know about using Respondus LockDown Browser and Proctorio for your exams at Kuwait University." data-ar="كل ما تحتاج معرفته عن استخدام Respondus LockDown Browser و Proctorio للاختبارات في جامعة الكويت.">Everything you need to know about using Respondus LockDown Browser and Proctorio for your exams at Kuwait University.</p>
+
+        <div class="tool-selector">
+            <div class="tool-card active" onclick="selectTool('respondus')" id="tool-respondus">
+                <div class="tool-icon">&#x1F512;</div>
+                <div class="tool-name">Respondus</div>
+                <div class="tool-desc" data-en="LockDown Browser &amp; Monitor" data-ar="متصفح الإغلاق والمراقبة">LockDown Browser &amp; Monitor</div>
+            </div>
+            <div class="tool-card" onclick="selectTool('proctorio')" id="tool-proctorio">
+                <div class="tool-icon">&#x1F6E1;</div>
+                <div class="tool-name">Proctorio</div>
+                <div class="tool-desc" data-en="Online Exam Proctoring" data-ar="المراقبة الإلكترونية للاختبارات">Online Exam Proctoring</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<main class="main-content">
+
+    <div class="role-tabs">
+        <button class="role-tab active" onclick="selectRole('student')">
+            &#x1F393; <span data-en="Students" data-ar="الطلبة">Students</span>
+        </button>
+        <button class="role-tab" onclick="selectRole('faculty')">
+            &#x1F4DA; <span data-en="Faculty" data-ar="أعضاء هيئة التدريس">Faculty</span>
+        </button>
+        <button class="role-tab" onclick="selectRole('faq')">
+            &#x2753; <span data-en="FAQ" data-ar="الأسئلة الشائعة">FAQ</span>
+        </button>
+    </div>
+
+    <!-- ==================== RESPONDUS — STUDENT ==================== -->
+    <div class="content-section visible" data-tool="respondus" data-role="student">
+
+        <div class="alert alert-info">
+            <span class="alert-icon">&#x2139;&#xFE0F;</span>
+            <div data-en="Respondus LockDown Browser is a secure browser that locks your computer during an exam on Moodle. It prevents you from accessing other websites, apps, or screen capture tools while taking the test." data-ar="متصفح Respondus LockDown Browser هو متصفح آمن يقفل جهاز الكمبيوتر أثناء الاختبار على Moodle. يمنعك من الوصول إلى مواقع أو تطبيقات أخرى أو أدوات تصوير الشاشة أثناء الاختبار.">Respondus LockDown Browser is a secure browser that locks your computer during an exam on Moodle. It prevents you from accessing other websites, apps, or screen capture tools while taking the test.</div>
+        </div>
+
+        <div class="card navy-accent">
+            <h3><span class="icon">&#x1F517;</span> <span data-en="Quick Links" data-ar="روابط سريعة">Quick Links</span></h3>
+            <ul>
+                <li><a href="https://www.respondus.com/lockdown/download.shtml" target="_blank" rel="noopener" style="color:var(--ku-sky);font-weight:600;" data-en="Download LockDown Browser" data-ar="تحميل LockDown Browser">Download LockDown Browser</a> <span data-en="— Windows &amp; Mac" data-ar="— ويندوز وماك">— Windows &amp; Mac</span></li>
+                <li><a href="https://web.respondus.com/he/lockdownbrowser/resources/" target="_blank" rel="noopener" style="color:var(--ku-sky);font-weight:600;" data-en="Student Quick Start Guide" data-ar="دليل البدء السريع للطلبة">Student Quick Start Guide</a></li>
+                <li><a href="https://support.respondus.com" target="_blank" rel="noopener" style="color:var(--ku-sky);font-weight:600;" data-en="Respondus Support &amp; Knowledgebase" data-ar="دعم Respondus وقاعدة المعرفة">Respondus Support &amp; Knowledgebase</a></li>
+            </ul>
+        </div>
+
+        <h2 class="section-heading">
+            <span data-en="Getting Started" data-ar="البدء">Getting Started</span>
+            <span class="sub" data-en="Download, install, and take your first exam" data-ar="حمّل، ثبّت، وابدأ اختبارك الأول">Download, install, and take your first exam</span>
+        </h2>
+
+        <div class="card">
+            <h3><span class="icon">&#x1F4E5;</span> <span data-en="Download &amp; Install" data-ar="التحميل والتثبيت">Download &amp; Install</span></h3>
+            <div class="steps">
+                <div class="step">
+                    <h4 data-en="Get the installer" data-ar="حمّل البرنامج">Get the installer</h4>
+                    <p data-en="Download Respondus LockDown Browser from the link provided by your instructor or from the Moodle exam page. The download link is specific to Kuwait University. You can also visit the official download page at:" data-ar="حمّل متصفح Respondus LockDown Browser من الرابط الذي يوفره المدرس أو من صفحة الاختبار على Moodle. رابط التحميل خاص بجامعة الكويت. يمكنك أيضاً زيارة صفحة التحميل الرسمية:">Download Respondus LockDown Browser from the link provided by your instructor or from the Moodle exam page. The download link is specific to Kuwait University. You can also visit the official download page at:</p>
+                    <p><a href="https://www.respondus.com/lockdown/download.shtml" target="_blank" rel="noopener" style="color:var(--ku-sky);font-weight:600;">respondus.com/lockdown/download.shtml</a></p>
+                </div>
+                <div class="step">
+                    <h4 data-en="Install the application" data-ar="ثبّت التطبيق">Install the application</h4>
+                    <p data-en="Run the installer and follow the on-screen instructions. You will need administrator privileges on your computer. Close all other applications before installing." data-ar="شغّل ملف التثبيت واتبع التعليمات على الشاشة. تحتاج صلاحيات المسؤول على جهازك. أغلق جميع التطبيقات الأخرى قبل التثبيت.">Run the installer and follow the on-screen instructions. You will need administrator privileges on your computer. Close all other applications before installing.</p>
+                </div>
+                <div class="step">
+                    <h4 data-en="Launch and log in" data-ar="شغّل البرنامج وسجّل الدخول">Launch and log in</h4>
+                    <p data-en="Open LockDown Browser, navigate to the Moodle exam page, and log in with your KU credentials. The browser will lock your screen automatically." data-ar="افتح LockDown Browser، انتقل إلى صفحة الاختبار على Moodle، وسجّل الدخول ببيانات جامعة الكويت. سيقفل المتصفح شاشتك تلقائياً.">Open LockDown Browser, navigate to the Moodle exam page, and log in with your KU credentials. The browser will lock your screen automatically.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SVG: LockDown Browser window illustration -->
+        <figure class="fig">
+            <div class="fig-img">
+                <svg viewBox="0 0 600 280" width="600" height="280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LockDown Browser interface illustration">
+                    <!-- Browser window frame -->
+                    <rect x="30" y="20" width="540" height="240" rx="8" fill="#1F284E" />
+                    <!-- Title bar -->
+                    <rect x="30" y="20" width="540" height="36" rx="8" fill="#2a3668" />
+                    <rect x="30" y="48" width="540" height="8" fill="#2a3668" />
+                    <!-- Window controls -->
+                    <circle cx="54" cy="38" r="6" fill="#ef4444" opacity="0.7"/>
+                    <circle cx="74" cy="38" r="6" fill="#F7D81F" opacity="0.7"/>
+                    <circle cx="94" cy="38" r="6" fill="#22c55e" opacity="0.7"/>
+                    <!-- Title text -->
+                    <text x="300" y="43" text-anchor="middle" font-family="Cairo, sans-serif" font-size="13" fill="rgba(255,255,255,0.8)" font-weight="600">Respondus LockDown Browser</text>
+                    <!-- Lock icon in center -->
+                    <rect x="270" y="100" width="60" height="50" rx="6" fill="#11ABE2" opacity="0.2" stroke="#11ABE2" stroke-width="2"/>
+                    <path d="M288 100V88a12 12 0 0 1 24 0v12" fill="none" stroke="#11ABE2" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="300" cy="122" r="4" fill="#11ABE2"/>
+                    <line x1="300" y1="126" x2="300" y2="135" stroke="#11ABE2" stroke-width="2.5" stroke-linecap="round"/>
+                    <!-- Status text -->
+                    <text x="300" y="178" text-anchor="middle" font-family="Cairo, sans-serif" font-size="14" fill="rgba(255,255,255,0.9)" font-weight="600">Secure Browser Active</text>
+                    <text x="300" y="198" text-anchor="middle" font-family="Cairo, sans-serif" font-size="11" fill="rgba(255,255,255,0.5)">All other applications are blocked</text>
+                    <!-- Bottom bar indicators -->
+                    <rect x="30" y="228" width="540" height="32" rx="0" fill="#161d3a"/>
+                    <rect x="30" y="252" width="540" height="8" rx="0 0 8 8" fill="#161d3a"/>
+                    <!-- Status indicators -->
+                    <circle cx="56" cy="244" r="5" fill="#22c55e"/>
+                    <text x="70" y="248" font-family="Cairo, sans-serif" font-size="10" fill="rgba(255,255,255,0.6)">Connected</text>
+                    <circle cx="156" cy="244" r="5" fill="#11ABE2"/>
+                    <text x="170" y="248" font-family="Cairo, sans-serif" font-size="10" fill="rgba(255,255,255,0.6)">Webcam Ready</text>
+                </svg>
+            </div>
+            <figcaption class="fig-caption">
+                <strong data-en="LockDown Browser interface" data-ar="واجهة LockDown Browser">LockDown Browser interface</strong> —
+                <span data-en="When active, LockDown Browser fills your entire screen. No other apps, tabs, or tools are accessible until you submit the exam." data-ar="عند التفعيل، يملأ LockDown Browser شاشتك بالكامل. لا يمكنك الوصول لأي تطبيقات أو تبويبات أو أدوات أخرى حتى تسلم الاختبار.">When active, LockDown Browser fills your entire screen. No other apps, tabs, or tools are accessible until you submit the exam.</span>
+            </figcaption>
+        </figure>
+
+        <h2 class="section-heading">
+            <span data-en="System Requirements" data-ar="المتطلبات التقنية">System Requirements</span>
+        </h2>
+
+        <div class="card">
+            <table class="req-table">
+                <thead>
+                    <tr>
+                        <th data-en="Component" data-ar="المكوّن">Component</th>
+                        <th data-en="Requirement" data-ar="المتطلب">Requirement</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td data-en="Operating System" data-ar="نظام التشغيل">Operating System</td><td>Windows 10/11, macOS 10.15+, ChromeOS</td></tr>
+                    <tr><td data-en="RAM" data-ar="الذاكرة">RAM</td><td data-en="4 GB minimum" data-ar="4 جيجابايت كحد أدنى">4 GB minimum</td></tr>
+                    <tr><td data-en="Disk Space" data-ar="مساحة التخزين">Disk Space</td><td data-en="200 MB available" data-ar="200 ميجابايت متاحة">200 MB available</td></tr>
+                    <tr><td data-en="Internet" data-ar="الإنترنت">Internet</td><td data-en="Stable broadband connection" data-ar="اتصال إنترنت مستقر">Stable broadband connection</td></tr>
+                    <tr><td data-en="Webcam" data-ar="الكاميرا">Webcam</td><td data-en="Required if Respondus Monitor is enabled" data-ar="مطلوبة إذا كان Respondus Monitor مُفعّلاً">Required if Respondus Monitor is enabled</td></tr>
+                    <tr><td data-en="Microphone" data-ar="المايكروفون">Microphone</td><td data-en="Required for Monitor-enabled exams" data-ar="مطلوب للاختبارات مع المراقبة">Required for Monitor-enabled exams</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2 class="section-heading">
+            <span data-en="During the Exam" data-ar="أثناء الاختبار">During the Exam</span>
+        </h2>
+
+        <div class="grid-2">
+            <div class="card gold-accent">
+                <h3><span class="icon">&#x2705;</span> <span data-en="What You CAN Do" data-ar="ما يُمكنك فعله">What You CAN Do</span></h3>
+                <ul>
+                    <li data-en="Navigate between exam questions using in-browser controls" data-ar="التنقل بين أسئلة الاختبار باستخدام أزرار المتصفح">Navigate between exam questions using in-browser controls</li>
+                    <li data-en="Use the built-in calculator if allowed by the instructor" data-ar="استخدام الآلة الحاسبة المدمجة إذا سمح المدرس">Use the built-in calculator if allowed by the instructor</li>
+                    <li data-en="Minimize the browser to access a specific allowed URL (if configured)" data-ar="تصغير المتصفح للوصول إلى رابط مسموح (إذا ضبطه المدرس)">Minimize the browser to access a specific allowed URL (if configured)</li>
+                    <li data-en="Submit the exam when done" data-ar="تسليم الاختبار عند الانتهاء">Submit the exam when done</li>
+                </ul>
+            </div>
+            <div class="card warning-accent">
+                <h3><span class="icon">&#x26D4;</span> <span data-en="What You CANNOT Do" data-ar="ما لا يُمكنك فعله">What You CANNOT Do</span></h3>
+                <ul>
+                    <li data-en="Open other browsers, tabs, or applications" data-ar="فتح متصفحات أو تبويبات أو تطبيقات أخرى">Open other browsers, tabs, or applications</li>
+                    <li data-en="Copy, paste, or print exam content" data-ar="نسخ أو لصق أو طباعة محتوى الاختبار">Copy, paste, or print exam content</li>
+                    <li data-en="Take screenshots or screen recordings" data-ar="التقاط صور أو تسجيل الشاشة">Take screenshots or screen recordings</li>
+                    <li data-en="Access other websites (unless specifically allowed)" data-ar="الوصول إلى مواقع أخرى (إلا إذا سُمح)">Access other websites (unless specifically allowed)</li>
+                    <li data-en="Use messaging or communication tools" data-ar="استخدام أدوات المراسلة أو التواصل">Use messaging or communication tools</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2 class="section-heading">
+            <span data-en="Respondus Monitor (Webcam)" data-ar="Respondus Monitor (الكاميرا)">Respondus Monitor (Webcam)</span>
+            <span class="sub" data-en="If your exam requires webcam proctoring" data-ar="إذا تطلّب اختبارك مراقبة بالكاميرا">If your exam requires webcam proctoring</span>
+        </h2>
+
+        <div class="card">
+            <h3><span class="icon">&#x1F4F7;</span> <span data-en="Webcam Setup &amp; Environment Check" data-ar="إعداد الكاميرا وفحص البيئة">Webcam Setup &amp; Environment Check</span></h3>
+            <ul>
+                <li><strong data-en="Webcam check:" data-ar="فحص الكاميرا:">Webcam check:</strong> <span data-en="The system will verify your webcam is working before the exam starts." data-ar="سيتحقق النظام من عمل الكاميرا قبل بدء الاختبار.">The system will verify your webcam is working before the exam starts.</span></li>
+                <li><strong data-en="Photo ID:" data-ar="الهوية:">Photo ID:</strong> <span data-en="You may be asked to show your KU student ID to the webcam." data-ar="قد يُطلب منك إظهار بطاقة الجامعة أمام الكاميرا.">You may be asked to show your KU student ID to the webcam.</span></li>
+                <li><strong data-en="Environment scan:" data-ar="مسح البيئة:">Environment scan:</strong> <span data-en="You may need to show your workspace and surroundings using the webcam." data-ar="قد تحتاج إلى إظهار مكان دراستك والمحيط باستخدام الكاميرا.">You may need to show your workspace and surroundings using the webcam.</span></li>
+                <li><strong data-en="Stay visible:" data-ar="ابقَ ظاهراً:">Stay visible:</strong> <span data-en="Keep your face visible throughout the exam. Avoid looking away from the screen for extended periods." data-ar="حافظ على ظهور وجهك طوال الاختبار. تجنب النظر بعيداً عن الشاشة لفترات طويلة.">Keep your face visible throughout the exam. Avoid looking away from the screen for extended periods.</span></li>
+                <li><strong data-en="Lighting:" data-ar="الإضاءة:">Lighting:</strong> <span data-en="Ensure your face is well-lit from the front. Avoid backlighting (no window behind you)." data-ar="تأكد من إضاءة وجهك جيداً من الأمام. تجنب الإضاءة الخلفية (لا نافذة خلفك).">Ensure your face is well-lit from the front. Avoid backlighting (no window behind you).</span></li>
+                <li><strong data-en="Quiet space:" data-ar="مكان هادئ:">Quiet space:</strong> <span data-en="Use a quiet, private room. Background noise may be flagged." data-ar="استخدم غرفة هادئة وخاصة. الضوضاء الخلفية قد تُسجّل.">Use a quiet, private room. Background noise may be flagged.</span></li>
+            </ul>
+        </div>
+
+        <!-- SVG: Room setup — good vs bad -->
+        <div class="fig-row">
+            <figure class="fig">
+                <div class="fig-img" style="background:#e8fce8;">
+                    <svg viewBox="0 0 320 200" width="320" height="200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Good webcam setup">
+                        <!-- Room background -->
+                        <rect x="0" y="0" width="320" height="200" fill="#e8fce8" rx="8"/>
+                        <!-- Wall -->
+                        <rect x="20" y="20" width="280" height="120" fill="#f0f0e8" rx="4" stroke="#d1d5db" stroke-width="1"/>
+                        <!-- Desk -->
+                        <rect x="40" y="130" width="240" height="12" fill="#8B7355" rx="2"/>
+                        <rect x="55" y="142" width="6" height="40" fill="#8B7355"/>
+                        <rect x="259" y="142" width="6" height="40" fill="#8B7355"/>
+                        <!-- Laptop -->
+                        <rect x="110" y="98" width="100" height="32" rx="2" fill="#374151"/>
+                        <rect x="115" y="101" width="90" height="26" rx="1" fill="#1F284E"/>
+                        <rect x="90" y="130" width="140" height="6" rx="1" fill="#4b5563"/>
+                        <!-- Person silhouette (centered, visible) -->
+                        <circle cx="160" cy="68" r="16" fill="#11ABE2" opacity="0.7"/>
+                        <rect x="144" y="84" width="32" height="24" rx="4" fill="#11ABE2" opacity="0.5"/>
+                        <!-- Light source (front) -->
+                        <circle cx="60" cy="50" r="8" fill="#F7D81F" opacity="0.6"/>
+                        <line x1="60" y1="38" x2="60" y2="32" stroke="#F7D81F" stroke-width="2" opacity="0.5"/>
+                        <line x1="48" y1="42" x2="44" y2="38" stroke="#F7D81F" stroke-width="2" opacity="0.5"/>
+                        <line x1="72" y1="42" x2="76" y2="38" stroke="#F7D81F" stroke-width="2" opacity="0.5"/>
+                        <line x1="48" y1="58" x2="44" y2="62" stroke="#F7D81F" stroke-width="2" opacity="0.5"/>
+                        <line x1="72" y1="58" x2="76" y2="62" stroke="#F7D81F" stroke-width="2" opacity="0.5"/>
+                        <!-- Check mark -->
+                        <circle cx="280" cy="40" r="14" fill="#22c55e"/>
+                        <path d="M272 40l5 5 10-10" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <!-- Clean desk label -->
+                        <text x="160" y="160" text-anchor="middle" font-family="Cairo, sans-serif" font-size="10" fill="#22c55e" font-weight="700">CLEAN DESK</text>
+                        <text x="160" y="174" text-anchor="middle" font-family="Cairo, sans-serif" font-size="9" fill="#4b5563">Front lighting &bull; Face visible &bull; Quiet room</text>
+                    </svg>
+                </div>
+                <figcaption class="fig-caption" style="background:#f0fdf4;">
+                    <strong style="color:#22c55e;" data-en="Good setup" data-ar="إعداد صحيح">Good setup</strong> —
+                    <span data-en="Face centered and well-lit from the front, clean desk, plain wall behind." data-ar="الوجه في المنتصف ومُضاء من الأمام، مكتب نظيف، جدار عادي خلفك.">Face centered and well-lit from the front, clean desk, plain wall behind.</span>
+                </figcaption>
+            </figure>
+            <figure class="fig">
+                <div class="fig-img" style="background:#fce8e8;">
+                    <svg viewBox="0 0 320 200" width="320" height="200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bad webcam setup">
+                        <!-- Room background -->
+                        <rect x="0" y="0" width="320" height="200" fill="#fce8e8" rx="8"/>
+                        <!-- Wall -->
+                        <rect x="20" y="20" width="280" height="120" fill="#f0f0e8" rx="4" stroke="#d1d5db" stroke-width="1"/>
+                        <!-- Window behind (backlighting!) -->
+                        <rect x="120" y="28" width="80" height="56" fill="#87CEEB" rx="2" stroke="#a0a0a0" stroke-width="1"/>
+                        <line x1="160" y1="28" x2="160" y2="84" stroke="#a0a0a0" stroke-width="1"/>
+                        <line x1="120" y1="56" x2="200" y2="56" stroke="#a0a0a0" stroke-width="1"/>
+                        <!-- Glare rays from window -->
+                        <line x1="140" y1="84" x2="130" y2="100" stroke="#F7D81F" stroke-width="1" opacity="0.4"/>
+                        <line x1="160" y1="84" x2="160" y2="105" stroke="#F7D81F" stroke-width="1" opacity="0.4"/>
+                        <line x1="180" y1="84" x2="190" y2="100" stroke="#F7D81F" stroke-width="1" opacity="0.4"/>
+                        <!-- Desk with clutter -->
+                        <rect x="40" y="130" width="240" height="12" fill="#8B7355" rx="2"/>
+                        <rect x="55" y="142" width="6" height="40" fill="#8B7355"/>
+                        <rect x="259" y="142" width="6" height="40" fill="#8B7355"/>
+                        <!-- Laptop -->
+                        <rect x="110" y="98" width="100" height="32" rx="2" fill="#374151"/>
+                        <rect x="115" y="101" width="90" height="26" rx="1" fill="#1F284E"/>
+                        <rect x="90" y="130" width="140" height="6" rx="1" fill="#4b5563"/>
+                        <!-- Person silhouette (dark/shadow - backlit) -->
+                        <circle cx="160" cy="68" r="16" fill="#1f2937" opacity="0.5"/>
+                        <rect x="144" y="84" width="32" height="24" rx="4" fill="#1f2937" opacity="0.3"/>
+                        <!-- Clutter on desk -->
+                        <rect x="55" y="120" width="25" height="15" rx="2" fill="#6b7280" opacity="0.5"/>
+                        <rect x="240" y="118" width="18" height="18" rx="2" fill="#6b7280" opacity="0.5"/>
+                        <circle cx="265" cy="125" r="6" fill="#6b7280" opacity="0.4"/>
+                        <!-- X mark -->
+                        <circle cx="280" cy="40" r="14" fill="#ef4444"/>
+                        <line x1="273" y1="33" x2="287" y2="47" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                        <line x1="287" y1="33" x2="273" y2="47" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                        <!-- Label -->
+                        <text x="160" y="160" text-anchor="middle" font-family="Cairo, sans-serif" font-size="10" fill="#ef4444" font-weight="700">AVOID THIS</text>
+                        <text x="160" y="174" text-anchor="middle" font-family="Cairo, sans-serif" font-size="9" fill="#4b5563">Backlit window &bull; Face in shadow &bull; Cluttered desk</text>
+                    </svg>
+                </div>
+                <figcaption class="fig-caption" style="background:#fef2f2;">
+                    <strong style="color:#ef4444;" data-en="Bad setup" data-ar="إعداد خاطئ">Bad setup</strong> —
+                    <span data-en="Window behind causes backlighting (face appears dark). Cluttered desk will be flagged during desk scan." data-ar="النافذة خلفك تسبب إضاءة خلفية (الوجه يظهر مظلماً). المكتب المزدحم سيُنبّه أثناء مسح المكتب.">Window behind causes backlighting (face appears dark). Cluttered desk will be flagged during desk scan.</span>
+                </figcaption>
+            </figure>
+        </div>
+
+        <h2 class="section-heading">
+            <span data-en="Troubleshooting" data-ar="حل المشكلات">Troubleshooting</span>
+        </h2>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3><span class="icon">&#x26A0;&#xFE0F;</span> <span data-en="Browser Won't Launch" data-ar="المتصفح لا يعمل">Browser Won't Launch</span></h3>
+                <ul>
+                    <li data-en="Close ALL other applications including background apps" data-ar="أغلق جميع التطبيقات بما فيها تطبيقات الخلفية">Close ALL other applications including background apps</li>
+                    <li data-en="Disable antivirus temporarily (re-enable after exam)" data-ar="عطّل مضاد الفيروسات مؤقتاً (أعد تفعيله بعد الاختبار)">Disable antivirus temporarily (re-enable after exam)</li>
+                    <li data-en="Restart your computer and try again" data-ar="أعد تشغيل الكمبيوتر وحاول مرة أخرى">Restart your computer and try again</li>
+                    <li data-en="Re-download and reinstall LockDown Browser" data-ar="أعد تحميل وتثبيت LockDown Browser">Re-download and reinstall LockDown Browser</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3><span class="icon">&#x1F4F9;</span> <span data-en="Webcam Not Detected" data-ar="الكاميرا غير مكتشفة">Webcam Not Detected</span></h3>
+                <ul>
+                    <li data-en="Check that no other app is using the webcam" data-ar="تأكد أن لا تطبيق آخر يستخدم الكاميرا">Check that no other app is using the webcam</li>
+                    <li data-en="Try unplugging and reconnecting an external webcam" data-ar="جرّب فصل الكاميرا الخارجية وإعادة توصيلها">Try unplugging and reconnecting an external webcam</li>
+                    <li data-en="Update webcam drivers" data-ar="حدّث تعريفات الكاميرا">Update webcam drivers</li>
+                    <li data-en="On Mac: check System Preferences &gt; Privacy &gt; Camera permissions" data-ar="على ماك: تحقق من إعدادات النظام &gt; الخصوصية &gt; أذونات الكاميرا">On Mac: check System Preferences &gt; Privacy &gt; Camera permissions</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== RESPONDUS — FACULTY ==================== -->
+    <div class="content-section" data-tool="respondus" data-role="faculty">
+
+        <div class="alert alert-info">
+            <span class="alert-icon">&#x2139;&#xFE0F;</span>
+            <div data-en="Respondus LockDown Browser integrates with Moodle to prevent students from accessing other resources during quizzes. Respondus Monitor adds AI-based webcam proctoring. Both are now available for all KU courses." data-ar="يتكامل Respondus LockDown Browser مع Moodle لمنع الطلبة من الوصول إلى موارد أخرى أثناء الاختبارات. Respondus Monitor يضيف مراقبة بالكاميرا بالذكاء الاصطناعي. كلاهما متاح الآن لجميع مقررات جامعة الكويت.">Respondus LockDown Browser integrates with Moodle to prevent students from accessing other resources during quizzes. Respondus Monitor adds AI-based webcam proctoring. Both are now available for all KU courses.</div>
+        </div>
+
+        <div class="card navy-accent">
+            <h3><span class="icon">&#x1F517;</span> <span data-en="Official Resources" data-ar="الموارد الرسمية">Official Resources</span></h3>
+            <ul>
+                <li><a href="https://web.respondus.com/he/lockdownbrowser/" target="_blank" rel="noopener" style="color:var(--ku-sky);font-weight:600;">LockDown Browser</a> <span data-en="— official product page" data-ar="— صفحة المنتج الرسمية">— official product page</span></li>
+                <li><a href="https://web.respondus.com/he/monitor/" target="_blank" rel="noopener" style="color:var(--ku-sky);font-weight:600;">Respondus Monitor</a> <span data-en="— webcam proctoring add-on" data-ar="— إضافة المراقبة بالكاميرا">— webcam proctoring add-on</span></li>
+                <li><a href="https://web.respondus.com/he/respondus/resources/" target="_blank" rel="noopener" style="color:var(--ku-sky);font-weight:600;">Respondus Resources</a> <span data-en="— guides, tutorials, and knowledgebase" data-ar="— أدلة ودروس وقاعدة معرفة">— guides, tutorials, and knowledgebase</span></li>
+                <li><a href="https://moodle.org/plugins/quizaccess_lockdownbrowser" target="_blank" rel="noopener" style="color:var(--ku-sky);font-weight:600;">Moodle Plugin: LockDown Browser</a> <span data-en="— quiz access rule plugin for Moodle" data-ar="— إضافة قواعد الوصول للاختبارات في Moodle">— quiz access rule plugin for Moodle</span></li>
+            </ul>
+        </div>
+
+        <h2 class="section-heading">
+            <span data-en="Setting Up LockDown Browser for Your Quiz" data-ar="إعداد LockDown Browser لاختبارك">Setting Up LockDown Browser for Your Quiz</span>
+        </h2>
+
+        <div class="card">
+            <h3><span class="icon">&#x2699;&#xFE0F;</span> <span data-en="Configuration Steps" data-ar="خطوات الإعداد">Configuration Steps</span></h3>
+            <div class="steps">
+                <div class="step">
+                    <h4 data-en="Access the Respondus Dashboard" data-ar="الوصول إلى لوحة Respondus">Access the Respondus Dashboard</h4>
+                    <p data-en="In your Moodle course, look for the Respondus LockDown Browser link in the course navigation or administration block." data-ar="في مقررك على Moodle، ابحث عن رابط Respondus LockDown Browser في قائمة التنقل أو كتلة الإدارة.">In your Moodle course, look for the Respondus LockDown Browser link in the course navigation or administration block.</p>
+                </div>
+                <div class="step">
+                    <h4 data-en="Select the quiz" data-ar="اختر الاختبار">Select the quiz</h4>
+                    <p data-en="You will see a list of all quizzes in your course. Click the dropdown next to the quiz you want to secure." data-ar="سترى قائمة بجميع الاختبارات في مقررك. اضغط على القائمة المنسدلة بجانب الاختبار المراد تأمينه.">You will see a list of all quizzes in your course. Click the dropdown next to the quiz you want to secure.</p>
+                </div>
+                <div class="step">
+                    <h4 data-en="Choose security level" data-ar="اختر مستوى الأمان">Choose security level</h4>
+                    <p data-en="Select 'Require Respondus LockDown Browser' for browser-only lockdown, or 'Require LockDown Browser + Monitor' to also enable webcam proctoring." data-ar="اختر 'طلب Respondus LockDown Browser' لإغلاق المتصفح فقط، أو 'طلب LockDown Browser + Monitor' لتفعيل المراقبة بالكاميرا أيضاً.">Select 'Require Respondus LockDown Browser' for browser-only lockdown, or 'Require LockDown Browser + Monitor' to also enable webcam proctoring.</p>
+                </div>
+                <div class="step">
+                    <h4 data-en="Configure advanced settings" data-ar="ضبط الإعدادات المتقدمة">Configure advanced settings</h4>
+                    <p data-en="Optionally configure: allowed URLs, calculator access, password requirements, and whether students need an iPad/tablet option." data-ar="اختيارياً: اضبط الروابط المسموحة، الآلة الحاسبة، متطلبات كلمة المرور، وخيار الآيباد/التابلت.">Optionally configure: allowed URLs, calculator access, password requirements, and whether students need an iPad/tablet option.</p>
+                </div>
+                <div class="step">
+                    <h4 data-en="Save and communicate" data-ar="احفظ وأبلغ الطلبة">Save and communicate</h4>
+                    <p data-en="Save your settings. Inform students they need to download LockDown Browser before the exam and share the download link." data-ar="احفظ الإعدادات. أبلغ الطلبة بضرورة تحميل LockDown Browser قبل الاختبار وشارك رابط التحميل.">Save your settings. Inform students they need to download LockDown Browser before the exam and share the download link.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screenshot placeholders for Respondus Moodle UI -->
+        <div class="fig-row">
+            <figure class="fig">
+                <div class="fig-img">
+                    <div class="fig-placeholder">
+                        <div class="ph-icon">&#x1F4F8;</div>
+                        <div class="ph-label" data-en="Screenshot needed" data-ar="مطلوب لقطة شاشة">Screenshot needed</div>
+                        <div class="ph-hint" data-en="Moodle course page showing the Respondus LockDown Browser link in the navigation/admin block" data-ar="صفحة المقرر في Moodle تُظهر رابط Respondus LockDown Browser في قائمة التنقل/الإدارة">Moodle course page showing the Respondus LockDown Browser link in the navigation/admin block</div>
+                        <div class="ph-file">screenshots/respondus-moodle-nav.png</div>
+                    </div>
+                </div>
+                <figcaption class="fig-caption">
+                    <strong data-en="Step 1:" data-ar="الخطوة 1:">Step 1:</strong>
+                    <span data-en="Where to find the Respondus LockDown Browser link in your Moodle course." data-ar="أين تجد رابط Respondus LockDown Browser في مقررك على Moodle.">Where to find the Respondus LockDown Browser link in your Moodle course.</span>
+                </figcaption>
+            </figure>
+            <figure class="fig">
+                <div class="fig-img">
+                    <div class="fig-placeholder">
+                        <div class="ph-icon">&#x1F4F8;</div>
+                        <div class="ph-label" data-en="Screenshot needed" data-ar="مطلوب لقطة شاشة">Screenshot needed</div>
+                        <div class="ph-hint" data-en="Respondus dashboard showing quiz list with the security level dropdown ('Require LockDown Browser' / 'Require LockDown Browser + Monitor')" data-ar="لوحة Respondus تُظهر قائمة الاختبارات مع القائمة المنسدلة لمستوى الأمان ('طلب LockDown Browser' / 'طلب LockDown Browser + Monitor')">Respondus dashboard showing quiz list with the security level dropdown</div>
+                        <div class="ph-file">screenshots/respondus-dashboard-settings.png</div>
+                    </div>
+                </div>
+                <figcaption class="fig-caption">
+                    <strong data-en="Steps 2-3:" data-ar="الخطوات 2-3:">Steps 2-3:</strong>
+                    <span data-en="The Respondus dashboard where you select a quiz and choose the security level." data-ar="لوحة Respondus حيث تختار الاختبار وتحدد مستوى الأمان.">The Respondus dashboard where you select a quiz and choose the security level.</span>
+                </figcaption>
+            </figure>
+        </div>
+
+        <h2 class="section-heading">
+            <span data-en="Respondus Monitor (Webcam Proctoring)" data-ar="Respondus Monitor (المراقبة بالكاميرا)">Respondus Monitor (Webcam Proctoring)</span>
+        </h2>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3><span class="icon">&#x1F4CA;</span> <span data-en="What Monitor Records" data-ar="ما يسجله Monitor">What Monitor Records</span></h3>
+                <ul>
+                    <li data-en="Video of the student throughout the exam" data-ar="فيديو للطالب طوال الاختبار">Video of the student throughout the exam</li>
+                    <li data-en="Audio from the environment" data-ar="صوت من البيئة المحيطة">Audio from the environment</li>
+                    <li data-en="Startup sequence (photo ID, environment scan)" data-ar="تسلسل البدء (الهوية، مسح البيئة)">Startup sequence (photo ID, environment scan)</li>
+                    <li data-en="AI flags for suspicious behavior (looking away, leaving seat, multiple faces)" data-ar="تنبيهات الذكاء الاصطناعي للسلوك المشتبه (النظر بعيداً، مغادرة المقعد، وجوه متعددة)">AI flags for suspicious behavior (looking away, leaving seat, multiple faces)</li>
+                </ul>
+            </div>
+            <div class="card gold-accent">
+                <h3><span class="icon">&#x1F4DD;</span> <span data-en="Reviewing Results" data-ar="مراجعة النتائج">Reviewing Results</span></h3>
+                <ul>
+                    <li data-en="Access the Respondus dashboard after the exam" data-ar="ادخل لوحة Respondus بعد الاختبار">Access the Respondus dashboard after the exam</li>
+                    <li data-en="Review flagged moments — AI highlights suspicious segments" data-ar="راجع اللحظات المُعلّمة — الذكاء الاصطناعي يحدد المقاطع المشتبهة">Review flagged moments — AI highlights suspicious segments</li>
+                    <li data-en="Each student gets a priority rating (high/medium/low)" data-ar="كل طالب يحصل على تصنيف أولوية (عالي/متوسط/منخفض)">Each student gets a priority rating (high/medium/low)</li>
+                    <li data-en="You make the final determination — Monitor assists, not decides" data-ar="أنت تتخذ القرار النهائي — Monitor يساعد ولا يقرر">You make the final determination — Monitor assists, not decides</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="alert alert-warning">
+            <span class="alert-icon">&#x1F4A1;</span>
+            <div><strong data-en="Best Practice:" data-ar="نصيحة:">Best Practice:</strong> <span data-en="Have students do a practice quiz with LockDown Browser enabled before the actual exam. This helps them install the software and troubleshoot issues in advance." data-ar="اجعل الطلبة يجرون اختباراً تجريبياً مع تفعيل LockDown Browser قبل الاختبار الفعلي. هذا يساعدهم على تثبيت البرنامج وحل المشكلات مسبقاً.">Have students do a practice quiz with LockDown Browser enabled before the actual exam. This helps them install the software and troubleshoot issues in advance.</span></div>
+        </div>
+
+        <h2 class="section-heading">
+            <span data-en="Question Types &amp; Capabilities" data-ar="أنواع الأسئلة والإمكانيات">Question Types &amp; Capabilities</span>
+        </h2>
+
+        <div class="card">
+            <p data-en="Respondus supports all Moodle quiz question types including:" data-ar="يدعم Respondus جميع أنواع أسئلة اختبارات Moodle بما فيها:">Respondus supports all Moodle quiz question types including:</p>
+            <ul>
+                <li data-en="Multiple choice, True/False, Matching" data-ar="اختيار من متعدد، صح/خطأ، المطابقة">Multiple choice, True/False, Matching</li>
+                <li data-en="Short answer, Essay, Numerical" data-ar="إجابة قصيرة، مقالي، رقمي">Short answer, Essay, Numerical</li>
+                <li data-en="Calculated, Fill-in-the-blank" data-ar="حسابي، ملء الفراغات">Calculated, Fill-in-the-blank</li>
+                <li data-en="Questions with images, tables, and formatted text" data-ar="أسئلة بصور وجداول ونصوص منسقة">Questions with images, tables, and formatted text</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ==================== RESPONDUS — FAQ ==================== -->
+    <div class="content-section" data-tool="respondus" data-role="faq">
+
+        <h2 class="section-heading">
+            <span data-en="Frequently Asked Questions — Respondus" data-ar="الأسئلة الشائعة — Respondus">Frequently Asked Questions — Respondus</span>
+        </h2>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                <span data-en="Is LockDown Browser free for students?" data-ar="هل LockDown Browser مجاني للطلبة؟">Is LockDown Browser free for students?</span>
+                <span class="arrow">&#x25BC;</span>
+            </button>
+            <div class="faq-answer"><div class="faq-answer-inner" data-en="Yes. Kuwait University provides the license. Students only need to download and install it from the link provided by their instructor." data-ar="نعم. جامعة الكويت توفر الترخيص. يحتاج الطلبة فقط تحميله وتثبيته من الرابط الذي يوفره المدرس.">Yes. Kuwait University provides the license. Students only need to download and install it from the link provided by their instructor.</div></div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                <span data-en="Can I use LockDown Browser on iPad?" data-ar="هل يمكنني استخدام LockDown Browser على الآيباد؟">Can I use LockDown Browser on iPad?</span>
+                <span class="arrow">&#x25BC;</span>
+            </button>
+            <div class="faq-answer"><div class="faq-answer-inner" data-en="Yes, there is an iPad version available on the App Store (search for 'LockDown Browser' by Respondus). However, the instructor must enable the iPad option in the quiz settings. Note that Respondus Monitor (webcam) features are limited on iPad." data-ar="نعم، هناك نسخة للآيباد على App Store (ابحث عن 'LockDown Browser' من Respondus). لكن يجب أن يُفعّل المدرس خيار الآيباد في إعدادات الاختبار. ملاحظة: ميزات Respondus Monitor (الكاميرا) محدودة على الآيباد.">Yes, there is an iPad version available on the App Store (search for 'LockDown Browser' by Respondus). However, the instructor must enable the iPad option in the quiz settings. Note that Respondus Monitor (webcam) features are limited on iPad.</div></div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                <span data-en="What happens if my internet disconnects during the exam?" data-ar="ماذا يحدث إذا انقطع الإنترنت أثناء الاختبار؟">What happens if my internet disconnects during the exam?</span>
+                <span class="arrow">&#x25BC;</span>
+            </button>
+            <div class="faq-answer"><div class="faq-answer-inner" data-en="LockDown Browser will attempt to reconnect. Your answers are saved periodically by Moodle. If the connection drops, try to reconnect quickly. Contact your instructor if you cannot resume — they can see your submission status and may reset your attempt." data-ar="سيحاول LockDown Browser إعادة الاتصال. يحفظ Moodle إجاباتك دورياً. إذا انقطع الاتصال، حاول إعادة الاتصال بسرعة. تواصل مع المدرس إذا لم تستطع المتابعة — يمكنه رؤية حالة تقديمك وإعادة ضبط المحاولة.">LockDown Browser will attempt to reconnect. Your answers are saved periodically by Moodle. If the connection drops, try to reconnect quickly. Contact your instructor if you cannot resume — they can see your submission status and may reset your attempt.</div></div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                <span data-en="Can I use a second monitor?" data-ar="هل يمكنني استخدام شاشة ثانية؟">Can I use a second monitor?</span>
+                <span class="arrow">&#x25BC;</span>
+            </button>
+            <div class="faq-answer"><div class="faq-answer-inner" data-en="No. LockDown Browser disables secondary monitors during the exam. You must use only your primary display. Disconnect any external monitors before starting." data-ar="لا. يُعطّل LockDown Browser الشاشات الثانوية أثناء الاختبار. يجب استخدام الشاشة الأساسية فقط. افصل أي شاشات خارجية قبل البدء.">No. LockDown Browser disables secondary monitors during the exam. You must use only your primary display. Disconnect any external monitors before starting.</div></div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                <span data-en="Does Respondus Monitor record me the entire time?" data-ar="هل يسجلني Respondus Monitor طوال الوقت؟">Does Respondus Monitor record me the entire time?</span>
+                <span class="arrow">&#x25BC;</span>
+            </button>
+            <div class="faq-answer"><div class="faq-answer-inner" data-en="Yes, when Monitor is enabled, the webcam records continuously during the exam. The recording is analyzed by AI to flag potentially suspicious moments. Your instructor reviews the flagged segments — the AI does not make any academic integrity decisions." data-ar="نعم، عند تفعيل Monitor، تسجل الكاميرا باستمرار أثناء الاختبار. يحلل الذكاء الاصطناعي التسجيل لتحديد اللحظات المشتبهة. يراجع المدرس المقاطع المُعلّمة — الذكاء الاصطناعي لا يتخذ قرارات نزاهة أكاديمية.">Yes, when Monitor is enabled, the webcam records continuously during the exam. The recording is analyzed by AI to flag potentially suspicious moments. Your instructor reviews the flagged segments — the AI does not make any academic integrity decisions.</div></div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                <span data-en="LockDown Browser says applications need to be closed. What do I do?" data-ar="يقول LockDown Browser أن هناك تطبيقات يجب إغلاقها. ماذا أفعل؟">LockDown Browser says applications need to be closed. What do I do?</span>
+                <span class="arrow">&#x25BC;</span>
+            </button>
+            <div class="faq-answer"><div class="faq-answer-inner" data-en="LockDown Browser will show a list of applications that must be closed. Click 'Close' to let the browser terminate them automatically, or manually close them yourself. Common conflicts: screen sharing tools (Zoom, Teams), virtual machines, remote desktop software, and messaging apps." data-ar="سيعرض LockDown Browser قائمة بالتطبيقات التي يجب إغلاقها. اضغط 'إغلاق' ليغلقها المتصفح تلقائياً، أو أغلقها يدوياً. التعارضات الشائعة: أدوات مشاركة الشاشة (Zoom, Teams)، الأجهزة الافتراضية، برامج سطح المكتب البعيد، وتطبيقات المراسلة.">LockDown Browser will show a list of applications that must be closed. Click 'Close' to let the browser terminate them automatically, or manually close them yourself. Common conflicts: screen sharing tools (Zoom, Teams), virtual machines, remote desktop software, and messaging apps.</div></div>
+        </div>
+    </div>
+
+    <!-- ==================== PROCTORIO — STUDENT ==================== -->
+    <div class="content-section" data-tool="proctorio" data-role="student">
+
+        <div class="alert alert-info">
+            <span class="alert-icon">&#x2139;&#xFE0F;</span>
+            <div data-en="Proctorio is a browser extension that monitors your exam session through Chrome. It records your screen, webcam, and audio during the exam based on settings chosen by your instructor." data-ar="Proctorio هو إضافة متصفح تراقب جلسة اختبارك عبر Chrome. يسجل شاشتك وكاميرتك وصوتك أثناء الاختبار بناءً على الإعدادات التي يختارها المدرس.">Proctorio is a browser extension that monitors your exam session through Chrome. It records your screen, webcam, and audio during the exam based on settings chosen by your instructor.</div>
+        </div>
+
+        <div class="card navy-accent">
+            <h3><span class="icon">&#x1F517;</span> <span data-en="Quick Links" data-ar="روابط سريعة">Quick Links</span></h3>
+            <ul>
+                <li><a href="https://www.google.com/chrome/" target="_blank" rel="noopener" style="color:var(--ku-sky);font-weight:600;" data-en="Download Google Chrome" data-ar="تحميل Google Chrome">Download Google Chrome</a></li>
+                <li><a href="https://getproctorio.com" target="_blank" rel="noopener" style="color:var(--ku-sky);font-weight:600;" data-en="Install Proctorio Extension" data-ar="تثبيت إضافة Proctorio">Install Proctorio Extension</a></li>
+                <li><a href="https://proctorio.com/support/hc/preparing-for-an-exam" target="_blank" rel="noopener" style="color:var(--ku-sky);font-weight:600;" data-en="Preparing for an Exam" data-ar="التحضير للاختبار">Preparing for an Exam</a></li>
+                <li><a href="https://proctorio.com/support/requirements" target="_blank" rel="noopener" style="color:var(--ku-sky);font-weight:600;" data-en="System Requirements" data-ar="المتطلبات التقنية">System Requirements</a></li>
+                <li><a href="https://proctorio.com/support" target="_blank" rel="noopener" style="color:var(--ku-sky);font-weight:600;" data-en="Proctorio Support (24/7)" data-ar="دعم Proctorio (على مدار الساعة)">Proctorio Support (24/7)</a></li>
+            </ul>
+        </div>
+
+        <h2 class="section-heading">
+            <span data-en="Getting Started" data-ar="البدء">Getting Started</span>
+            <span class="sub" data-en="Install the extension and prepare for your exam" data-ar="ثبّت الإضافة واستعد لاختبارك">Install the extension and prepare for your exam</span>
+        </h2>
+
+        <div class="card">
+            <h3><span class="icon">&#x1F4E5;</span> <span data-en="Installation" data-ar="التثبيت">Installation</span></h3>
+            <div class="steps">
+                <div class="step">
+                    <h4 data-en="Install Google Chrome" data-ar="ثبّت Google Chrome">Install Google Chrome</h4>
+                    <p data-en="Proctorio works with Google Chrome, Microsoft Edge, Brave, or Opera. Chrome is recommended." data-ar="يعمل Proctorio مع Google Chrome أو Microsoft Edge أو Brave أو Opera. يُنصح باستخدام Chrome.">Proctorio works with Google Chrome, Microsoft Edge, Brave, or Opera. Chrome is recommended.</p>
+                    <p><a href="https://www.google.com/chrome/" target="_blank" rel="noopener" style="color:var(--ku-sky);font-weight:600;">google.com/chrome</a></p>
+                </div>
+                <div class="step">
+                    <h4 data-en="Install the Proctorio extension" data-ar="ثبّت إضافة Proctorio">Install the Proctorio extension</h4>
+                    <p data-en="Visit the Chrome Web Store and install the official Proctorio extension. Click 'Add to Chrome' to install." data-ar="زر متجر Chrome الإلكتروني وثبّت إضافة Proctorio الرسمية. اضغط 'إضافة إلى Chrome' للتثبيت.">Visit the Chrome Web Store and install the official Proctorio extension. Click 'Add to Chrome' to install.</p>
+                    <p><a href="https://getproctorio.com" target="_blank" rel="noopener" style="color:var(--ku-sky);font-weight:600;">getproctorio.com</a> <span data-en="(official extension install page)" data-ar="(صفحة تثبيت الإضافة الرسمية)" style="font-size:13px;color:var(--ku-gray-500);">(official extension install page)</span></p>
+                </div>
+                <div class="step">
+                    <h4 data-en="Verify installation" data-ar="تحقق من التثبيت">Verify installation</h4>
+                    <p data-en="You should see the Proctorio shield icon in your Chrome toolbar. The extension only activates during proctored exams — it does NOT run at other times." data-ar="سترى أيقونة درع Proctorio في شريط أدوات Chrome. الإضافة تعمل فقط أثناء الاختبارات المراقبة — لا تعمل في أوقات أخرى.">You should see the Proctorio shield icon in your Chrome toolbar. The extension only activates during proctored exams — it does NOT run at other times.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SVG: Chrome toolbar with Proctorio shield icon -->
+        <figure class="fig">
+            <div class="fig-img" style="background:#f8f9fa;">
+                <svg viewBox="0 0 600 80" width="600" height="80" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chrome toolbar showing Proctorio shield icon">
+                    <!-- Chrome toolbar bg -->
+                    <rect x="20" y="10" width="560" height="60" rx="8" fill="#dee1e6"/>
+                    <!-- Tab -->
+                    <rect x="28" y="14" width="160" height="30" rx="6 6 0 0" fill="#ffffff"/>
+                    <text x="60" y="33" font-family="Cairo, sans-serif" font-size="11" fill="#374151">Moodle - Quiz</text>
+                    <circle cx="170" cy="29" r="6" fill="none" stroke="#9ca3af" stroke-width="1.5"/>
+                    <line x1="167" y1="26" x2="173" y2="32" stroke="#9ca3af" stroke-width="1.5"/>
+                    <line x1="173" y1="26" x2="167" y2="32" stroke="#9ca3af" stroke-width="1.5"/>
+                    <!-- Address bar -->
+                    <rect x="28" y="44" width="390" height="22" rx="11" fill="#ffffff"/>
+                    <text x="44" y="59" font-family="monospace" font-size="10" fill="#6b7280">moodle.ku.edu.kw/mod/quiz/view.php</text>
+                    <!-- Extensions area -->
+                    <rect x="430" y="44" width="140" height="22" rx="4" fill="transparent"/>
+                    <!-- Generic extension icons -->
+                    <circle cx="445" cy="55" r="8" fill="#d1d5db"/>
+                    <circle cx="467" cy="55" r="8" fill="#d1d5db"/>
+                    <!-- Proctorio shield icon (highlighted) -->
+                    <g transform="translate(489, 47)">
+                        <path d="M8 0C8 0 0 3 0 3v7c0 4 8 7 8 7s8-3 8-7V3C16 3 8 0 8 0z" fill="#11ABE2"/>
+                        <path d="M5 8l2 2 4-4" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </g>
+                    <!-- Highlight ring around Proctorio icon -->
+                    <circle cx="497" cy="55" r="13" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 2"/>
+                    <!-- Arrow pointing to it -->
+                    <line x1="497" y1="38" x2="497" y2="18" stroke="#ef4444" stroke-width="2" marker-end="none"/>
+                    <text x="497" y="14" text-anchor="middle" font-family="Cairo, sans-serif" font-size="10" fill="#ef4444" font-weight="700">Proctorio</text>
+                    <!-- More extensions -->
+                    <circle cx="519" cy="55" r="8" fill="#d1d5db"/>
+                    <!-- Menu -->
+                    <g transform="translate(540, 50)">
+                        <circle cx="0" cy="0" r="1.5" fill="#6b7280"/>
+                        <circle cx="0" cy="5" r="1.5" fill="#6b7280"/>
+                        <circle cx="0" cy="10" r="1.5" fill="#6b7280"/>
+                    </g>
+                </svg>
+            </div>
+            <figcaption class="fig-caption">
+                <strong data-en="Proctorio in Chrome toolbar" data-ar="Proctorio في شريط أدوات Chrome">Proctorio in Chrome toolbar</strong> —
+                <span data-en="After installing, you'll see the blue shield icon in your extensions area (top-right of Chrome). It stays inactive until you start a proctored exam." data-ar="بعد التثبيت، سترى أيقونة الدرع الزرقاء في منطقة الإضافات (أعلى يمين Chrome). تبقى غير نشطة حتى تبدأ اختباراً مراقباً.">After installing, you'll see the blue shield icon in your extensions area (top-right of Chrome). It stays inactive until you start a proctored exam.</span>
+            </figcaption>
+        </figure>
+
+        <h2 class="section-heading">
+            <span data-en="Before Your Exam" data-ar="قبل الاختبار">Before Your Exam</span>
+        </h2>
+
+        <div class="card gold-accent">
+            <h3><span class="icon">&#x2705;</span> <span data-en="Pre-Exam Checklist" data-ar="قائمة التحقق قبل الاختبار">Pre-Exam Checklist</span></h3>
+            <ul>
+                <li><strong data-en="Update your browser" data-ar="حدّث متصفحك">Update your browser</strong> <span data-en="to the latest version" data-ar="إلى آخر إصدار">to the latest version</span></li>
+                <li><strong data-en="Update your operating system" data-ar="حدّث نظام التشغيل">Update your operating system</strong> <span data-en="— outdated OS can cause issues" data-ar="— النظام القديم قد يسبب مشاكل">— outdated OS can cause issues</span></li>
+                <li><strong data-en="Test your webcam and microphone" data-ar="اختبر الكاميرا والمايكروفون">Test your webcam and microphone</strong> <span data-en="in Chrome settings" data-ar="في إعدادات Chrome">in Chrome settings</span></li>
+                <li><strong data-en="Close all other applications" data-ar="أغلق جميع التطبيقات الأخرى">Close all other applications</strong> <span data-en="— especially VPNs, screen sharing tools, and virtual machines" data-ar="— خاصة VPN وأدوات مشاركة الشاشة والأجهزة الافتراضية">— especially VPNs, screen sharing tools, and virtual machines</span></li>
+                <li><strong data-en="Disable system notifications" data-ar="عطّل إشعارات النظام">Disable system notifications</strong> <span data-en="to avoid interruptions" data-ar="لتجنب المقاطعات">to avoid interruptions</span></li>
+                <li><strong data-en="Ensure at least 2 GB free RAM" data-ar="تأكد من توفر 2 جيجابايت ذاكرة حرة">Ensure at least 2 GB free RAM</strong> <span data-en="— close unnecessary background programs" data-ar="— أغلق البرامج غير الضرورية">— close unnecessary background programs</span></li>
+                <li><strong data-en="Use a stable internet connection" data-ar="استخدم اتصال إنترنت مستقر">Use a stable internet connection</strong> <span data-en="— wired ethernet is best; avoid public WiFi" data-ar="— السلك أفضل؛ تجنب WiFi العام">— wired ethernet is best; avoid public WiFi</span></li>
+                <li><strong data-en="Prepare your room" data-ar="جهّز غرفتك">Prepare your room</strong> <span data-en="— quiet, well-lit, clear desk, no unauthorized materials" data-ar="— هادئة، مضاءة جيداً، مكتب نظيف، بدون مواد غير مسموحة">— quiet, well-lit, clear desk, no unauthorized materials</span></li>
+                <li><strong data-en="Have your KU student ID ready" data-ar="جهّز بطاقة الجامعة">Have your KU student ID ready</strong> <span data-en="for identity verification" data-ar="للتحقق من الهوية">for identity verification</span></li>
+            </ul>
+        </div>
+
+        <h2 class="section-heading">
+            <span data-en="System Requirements" data-ar="المتطلبات التقنية">System Requirements</span>
+        </h2>
+
+        <div class="card">
+            <table class="req-table">
+                <thead>
+                    <tr>
+                        <th data-en="Component" data-ar="المكوّن">Component</th>
+                        <th data-en="Requirement" data-ar="المتطلب">Requirement</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td data-en="Operating System" data-ar="نظام التشغيل">Operating System</td><td>Windows 10+, macOS 11+, ChromeOS 58+, Linux (Ubuntu 18.04+)</td></tr>
+                    <tr><td data-en="Browser" data-ar="المتصفح">Browser</td><td>Google Chrome, Microsoft Edge, Brave, Opera</td></tr>
+                    <tr><td data-en="RAM" data-ar="الذاكرة">RAM</td><td data-en="2 GB free minimum" data-ar="2 جيجابايت حرة كحد أدنى">2 GB free minimum</td></tr>
+                    <tr><td data-en="Disk Space" data-ar="مساحة التخزين">Disk Space</td><td data-en="250 MB available" data-ar="250 ميجابايت متاحة">250 MB available</td></tr>
+                    <tr><td data-en="Webcam" data-ar="الكاميرا">Webcam</td><td data-en="320x240 VGA minimum resolution" data-ar="دقة 320×240 VGA كحد أدنى">320x240 VGA minimum resolution</td></tr>
+                    <tr><td data-en="Microphone" data-ar="المايكروفون">Microphone</td><td data-en="Internal or external microphone" data-ar="مايكروفون داخلي أو خارجي">Internal or external microphone</td></tr>
+                    <tr><td data-en="Internet" data-ar="الإنترنت">Internet</td><td data-en="Stable connection (0.2 Mbps upload minimum)" data-ar="اتصال مستقر (0.2 ميجابت/ثانية رفع كحد أدنى)">Stable connection (0.2 Mbps upload minimum)</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2 class="section-heading">
+            <span data-en="During the Exam" data-ar="أثناء الاختبار">During the Exam</span>
+        </h2>
+
+        <div class="card">
+            <h3><span class="icon">&#x1F4BB;</span> <span data-en="What to Expect" data-ar="ماذا تتوقع">What to Expect</span></h3>
+            <div class="steps">
+                <div class="step">
+                    <h4 data-en="Pre-exam diagnostics" data-ar="فحص ما قبل الاختبار">Pre-exam diagnostics</h4>
+                    <p data-en="Proctorio will run system checks (webcam, mic, internet). This does NOT count toward your exam time." data-ar="سيجري Proctorio فحوصات النظام (كاميرا، مايكروفون، إنترنت). هذا لا يُحسب من وقت الاختبار.">Proctorio will run system checks (webcam, mic, internet). This does NOT count toward your exam time.</p>
+                </div>
+                <div class="step">
+                    <h4 data-en="Identity verification" data-ar="التحقق من الهوية">Identity verification</h4>
+                    <p data-en="You may be asked to show your KU student ID to the camera." data-ar="قد يُطلب منك إظهار بطاقة الجامعة أمام الكاميرا.">You may be asked to show your KU student ID to the camera.</p>
+                </div>
+                <div class="step">
+                    <h4 data-en="Exam begins" data-ar="يبدأ الاختبار">Exam begins</h4>
+                    <p data-en="Recording starts after diagnostics. Stay focused, keep your face visible, and avoid leaving your seat." data-ar="يبدأ التسجيل بعد الفحوصات. حافظ على تركيزك وظهور وجهك وتجنب مغادرة مقعدك.">Recording starts after diagnostics. Stay focused, keep your face visible, and avoid leaving your seat.</p>
+                </div>
+                <div class="step">
+                    <h4 data-en="Submit and finish" data-ar="سلّم وانتهِ">Submit and finish</h4>
+                    <p data-en="Recording stops when you submit the exam. Proctorio is deactivated until your next proctored exam." data-ar="يتوقف التسجيل عند تسليم الاختبار. يتوقف Proctorio حتى اختبارك المراقب التالي.">Recording stops when you submit the exam. Proctorio is deactivated until your next proctored exam.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="card navy-accent">
+                <h3><span class="icon">&#x1F6E1;</span> <span data-en="Your Privacy" data-ar="خصوصيتك">Your Privacy</span></h3>
+                <ul>
+                    <li data-en="Proctorio does NOT use facial recognition" data-ar="Proctorio لا يستخدم التعرف على الوجه">Proctorio does NOT use facial recognition</li>
+                    <li data-en="It does NOT access your personal files or browser history" data-ar="لا يصل إلى ملفاتك الشخصية أو سجل التصفح">It does NOT access your personal files or browser history</li>
+                    <li data-en="It does NOT track eye movements" data-ar="لا يتتبع حركة العين">It does NOT track eye movements</li>
+                    <li data-en="The extension ONLY activates during proctored exams" data-ar="الإضافة تعمل فقط أثناء الاختبارات المراقبة">The extension ONLY activates during proctored exams</li>
+                    <li data-en="All recordings are encrypted — only your institution can access them" data-ar="جميع التسجيلات مشفرة — فقط جامعتك يمكنها الوصول إليها">All recordings are encrypted — only your institution can access them</li>
+                </ul>
+            </div>
+            <div class="card warning-accent">
+                <h3><span class="icon">&#x26D4;</span> <span data-en="What to Avoid" data-ar="ما يجب تجنبه">What to Avoid</span></h3>
+                <ul>
+                    <li data-en="Do NOT use a VPN or proxy during the exam" data-ar="لا تستخدم VPN أو بروكسي أثناء الاختبار">Do NOT use a VPN or proxy during the exam</li>
+                    <li data-en="Do NOT use a virtual machine" data-ar="لا تستخدم جهازاً افتراضياً">Do NOT use a virtual machine</li>
+                    <li data-en="Do NOT switch tabs or open other applications" data-ar="لا تبدّل التبويبات أو تفتح تطبيقات أخرى">Do NOT switch tabs or open other applications</li>
+                    <li data-en="Do NOT leave the camera view" data-ar="لا تغادر مجال الكاميرا">Do NOT leave the camera view</li>
+                    <li data-en="Do NOT have other people in the room" data-ar="لا تدع أشخاصاً آخرين في الغرفة">Do NOT have other people in the room</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2 class="section-heading">
+            <span data-en="Troubleshooting" data-ar="حل المشكلات">Troubleshooting</span>
+        </h2>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3><span class="icon">&#x26A0;&#xFE0F;</span> <span data-en="Extension Not Working" data-ar="الإضافة لا تعمل">Extension Not Working</span></h3>
+                <ul>
+                    <li data-en="Make sure the Proctorio extension is enabled in Chrome" data-ar="تأكد أن إضافة Proctorio مُفعّلة في Chrome">Make sure the Proctorio extension is enabled in Chrome</li>
+                    <li data-en="Disable all other browser extensions (they may conflict)" data-ar="عطّل جميع إضافات المتصفح الأخرى (قد تتعارض)">Disable all other browser extensions (they may conflict)</li>
+                    <li data-en="Clear browser cache and restart Chrome" data-ar="امسح ذاكرة التخزين المؤقت وأعد تشغيل Chrome">Clear browser cache and restart Chrome</li>
+                    <li data-en="Ensure Chrome is fully updated" data-ar="تأكد أن Chrome محدّث بالكامل">Ensure Chrome is fully updated</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3><span class="icon">&#x1F4F9;</span> <span data-en="Camera/Mic Issues" data-ar="مشاكل الكاميرا/المايكروفون">Camera/Mic Issues</span></h3>
+                <ul>
+                    <li data-en="Go to Chrome Settings &gt; Privacy &gt; Site Settings &gt; Camera/Microphone" data-ar="اذهب إلى إعدادات Chrome &gt; الخصوصية &gt; إعدادات الموقع &gt; الكاميرا/المايكروفون">Go to Chrome Settings &gt; Privacy &gt; Site Settings &gt; Camera/Microphone</li>
+                    <li data-en="Ensure permissions are allowed for your Moodle site" data-ar="تأكد من السماح بالأذونات لموقع Moodle الخاص بك">Ensure permissions are allowed for your Moodle site</li>
+                    <li data-en="Close other apps that might be using the webcam/mic" data-ar="أغلق التطبيقات الأخرى التي قد تستخدم الكاميرا/المايكروفون">Close other apps that might be using the webcam/mic</li>
+                    <li data-en="Try restarting your computer" data-ar="جرّب إعادة تشغيل الكمبيوتر">Try restarting your computer</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="alert alert-warning">
+            <span class="alert-icon">&#x1F4DE;</span>
+            <div><strong data-en="Need immediate help?" data-ar="تحتاج مساعدة فورية؟">Need immediate help?</strong> <span data-en="Proctorio offers 24/7/365 live chat support. Click the Proctorio shield icon in your browser during an exam to access live chat, or email support@proctorio.com." data-ar="Proctorio يوفر دعماً مباشراً على مدار الساعة. اضغط أيقونة درع Proctorio في متصفحك أثناء الاختبار للدعم المباشر، أو أرسل بريداً إلى support@proctorio.com.">Proctorio offers 24/7/365 live chat support. Click the Proctorio shield icon in your browser during an exam to access live chat, or email support@proctorio.com.</span></div>
+        </div>
+    </div>
+
+    <!-- ==================== PROCTORIO — FACULTY ==================== -->
+    <div class="content-section" data-tool="proctorio" data-role="faculty">
+
+        <div class="alert alert-info">
+            <span class="alert-icon">&#x2139;&#xFE0F;</span>
+            <div data-en="Proctorio integrates with Moodle as a browser extension. You configure proctoring settings per quiz, choosing what to monitor (screen, webcam, audio) and what behaviors to flag." data-ar="يتكامل Proctorio مع Moodle كإضافة متصفح. تضبط إعدادات المراقبة لكل اختبار، وتختار ما تريد مراقبته (الشاشة، الكاميرا، الصوت) والسلوكيات المراد تنبيهها.">Proctorio integrates with Moodle as a browser extension. You configure proctoring settings per quiz, choosing what to monitor (screen, webcam, audio) and what behaviors to flag.</div>
+        </div>
+
+        <div class="card navy-accent">
+            <h3><span class="icon">&#x1F517;</span> <span data-en="Official Resources" data-ar="الموارد الرسمية">Official Resources</span></h3>
+            <ul>
+                <li><a href="https://proctorio.com" target="_blank" rel="noopener" style="color:var(--ku-sky);font-weight:600;">proctorio.com</a> <span data-en="— official Proctorio website" data-ar="— موقع Proctorio الرسمي">— official Proctorio website</span></li>
+                <li><a href="https://getproctorio.com" target="_blank" rel="noopener" style="color:var(--ku-sky);font-weight:600;">getproctorio.com</a> <span data-en="— Chrome extension installation" data-ar="— تثبيت إضافة Chrome">— Chrome extension installation</span></li>
+                <li><a href="https://proctorio.com/support" target="_blank" rel="noopener" style="color:var(--ku-sky);font-weight:600;">Proctorio Support Center</a> <span data-en="— help center, guides, and 24/7 live chat" data-ar="— مركز المساعدة والأدلة والدعم المباشر على مدار الساعة">— help center, guides, and 24/7 live chat</span></li>
+                <li><a href="https://proctorio.com/support/requirements" target="_blank" rel="noopener" style="color:var(--ku-sky);font-weight:600;">System Requirements</a> <span data-en="— detailed technical requirements" data-ar="— المتطلبات التقنية التفصيلية">— detailed technical requirements</span></li>
+                <li><a href="https://moodle.org/plugins/quizaccess_proctorio" target="_blank" rel="noopener" style="color:var(--ku-sky);font-weight:600;">Moodle Plugin: Proctorio</a> <span data-en="— quiz access rule plugin for Moodle" data-ar="— إضافة قواعد الوصول للاختبارات في Moodle">— quiz access rule plugin for Moodle</span></li>
+            </ul>
+        </div>
+
+        <h2 class="section-heading">
+            <span data-en="Setting Up Proctorio for Your Exam" data-ar="إعداد Proctorio لاختبارك">Setting Up Proctorio for Your Exam</span>
+        </h2>
+
+        <div class="card">
+            <h3><span class="icon">&#x2699;&#xFE0F;</span> <span data-en="Configuration Steps" data-ar="خطوات الإعداد">Configuration Steps</span></h3>
+            <div class="steps">
+                <div class="step">
+                    <h4 data-en="Install the Proctorio extension" data-ar="ثبّت إضافة Proctorio">Install the Proctorio extension</h4>
+                    <p data-en="You need the Proctorio Chrome extension installed to access the proctoring settings in Moodle." data-ar="تحتاج تثبيت إضافة Proctorio على Chrome للوصول إلى إعدادات المراقبة في Moodle.">You need the Proctorio Chrome extension installed to access the proctoring settings in Moodle.</p>
+                </div>
+                <div class="step">
+                    <h4 data-en="Open your quiz settings in Moodle" data-ar="افتح إعدادات الاختبار في Moodle">Open your quiz settings in Moodle</h4>
+                    <p data-en="Navigate to your quiz in Moodle, then access the quiz settings. Look for the Proctorio settings section." data-ar="انتقل إلى اختبارك في Moodle، ثم ادخل إعدادات الاختبار. ابحث عن قسم إعدادات Proctorio.">Navigate to your quiz in Moodle, then access the quiz settings. Look for the Proctorio settings section.</p>
+                </div>
+                <div class="step">
+                    <h4 data-en="Choose monitoring options" data-ar="اختر خيارات المراقبة">Choose monitoring options</h4>
+                    <p data-en="Select what to record and monitor: screen recording, webcam, audio, desk scan, tab switching detection. Each setting is independently configurable." data-ar="اختر ما تريد تسجيله ومراقبته: تسجيل الشاشة، الكاميرا، الصوت، مسح المكتب، كشف تبديل التبويبات. كل إعداد قابل للضبط بشكل مستقل.">Select what to record and monitor: screen recording, webcam, audio, desk scan, tab switching detection. Each setting is independently configurable.</p>
+                </div>
+                <div class="step">
+                    <h4 data-en="Set lockdown options" data-ar="اضبط خيارات الإغلاق">Set lockdown options</h4>
+                    <p data-en="Choose whether to block: new tabs, printing, copy/paste, right-click, downloading, other browser extensions." data-ar="اختر ما تريد حظره: تبويبات جديدة، الطباعة، النسخ/اللصق، النقر بالزر الأيمن، التحميل، إضافات المتصفح الأخرى.">Choose whether to block: new tabs, printing, copy/paste, right-click, downloading, other browser extensions.</p>
+                </div>
+                <div class="step">
+                    <h4 data-en="Configure verification" data-ar="اضبط التحقق">Configure verification</h4>
+                    <p data-en="Optionally enable: photo ID verification, automated or manual ID check, environment scan at random intervals." data-ar="اختيارياً فعّل: التحقق من الهوية بالصورة، فحص هوية آلي أو يدوي، مسح البيئة بفترات عشوائية.">Optionally enable: photo ID verification, automated or manual ID check, environment scan at random intervals.</p>
+                </div>
+                <div class="step">
+                    <h4 data-en="Save and test" data-ar="احفظ واختبر">Save and test</h4>
+                    <p data-en="Save settings and take the quiz yourself as a preview to verify the experience. Share instructions with students." data-ar="احفظ الإعدادات وخُض الاختبار بنفسك كمعاينة للتحقق من التجربة. شارك التعليمات مع الطلبة.">Save settings and take the quiz yourself as a preview to verify the experience. Share instructions with students.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screenshot placeholders for Proctorio Moodle UI -->
+        <div class="fig-row">
+            <figure class="fig">
+                <div class="fig-img">
+                    <div class="fig-placeholder">
+                        <div class="ph-icon">&#x1F4F8;</div>
+                        <div class="ph-label" data-en="Screenshot needed" data-ar="مطلوب لقطة شاشة">Screenshot needed</div>
+                        <div class="ph-hint" data-en="Moodle quiz settings page showing the Proctorio Secure Exam section with monitoring toggles (recording, lockdown, verification options)" data-ar="صفحة إعدادات الاختبار في Moodle تُظهر قسم Proctorio مع خيارات المراقبة (التسجيل، الإغلاق، التحقق)">Moodle quiz settings showing the Proctorio monitoring toggles</div>
+                        <div class="ph-file">screenshots/proctorio-moodle-settings.png</div>
+                    </div>
+                </div>
+                <figcaption class="fig-caption">
+                    <strong data-en="Steps 2-4:" data-ar="الخطوات 2-4:">Steps 2-4:</strong>
+                    <span data-en="The Proctorio settings panel inside Moodle quiz settings, where you configure recording, lockdown, and verification options." data-ar="لوحة إعدادات Proctorio داخل إعدادات اختبار Moodle، حيث تضبط خيارات التسجيل والإغلاق والتحقق.">The Proctorio settings panel inside Moodle quiz settings, where you configure recording, lockdown, and verification options.</span>
+                </figcaption>
+            </figure>
+            <figure class="fig">
+                <div class="fig-img">
+                    <div class="fig-placeholder">
+                        <div class="ph-icon">&#x1F4F8;</div>
+                        <div class="ph-label" data-en="Screenshot needed" data-ar="مطلوب لقطة شاشة">Screenshot needed</div>
+                        <div class="ph-hint" data-en="Proctorio exam review dashboard showing student list with suspicion scores and flagged behavior timestamps" data-ar="لوحة مراجعة اختبارات Proctorio تُظهر قائمة الطلبة مع درجات الاشتباه والسلوكيات المُعلّمة">Proctorio review dashboard with suspicion scores and flags</div>
+                        <div class="ph-file">screenshots/proctorio-review-dashboard.png</div>
+                    </div>
+                </div>
+                <figcaption class="fig-caption">
+                    <strong data-en="Review dashboard:" data-ar="لوحة المراجعة:">Review dashboard:</strong>
+                    <span data-en="After the exam, this dashboard shows each student's session with AI-flagged moments and suspicion level." data-ar="بعد الاختبار، تعرض هذه اللوحة جلسة كل طالب مع اللحظات المُعلّمة بالذكاء الاصطناعي ومستوى الاشتباه.">After the exam, this dashboard shows each student's session with AI-flagged moments and suspicion level.</span>
+                </figcaption>
+            </figure>
+        </div>
+
+        <h2 class="section-heading">
+            <span data-en="Reviewing Exam Sessions" data-ar="مراجعة جلسات الاختبار">Reviewing Exam Sessions</span>
+        </h2>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3><span class="icon">&#x1F4CA;</span> <span data-en="What You Can Review" data-ar="ما يمكنك مراجعته">What You Can Review</span></h3>
+                <ul>
+                    <li data-en="Full video recording of each student's session" data-ar="تسجيل فيديو كامل لجلسة كل طالب">Full video recording of each student's session</li>
+                    <li data-en="Screen recording showing what the student saw" data-ar="تسجيل شاشة يعرض ما رآه الطالب">Screen recording showing what the student saw</li>
+                    <li data-en="Audio recording of the environment" data-ar="تسجيل صوتي للبيئة المحيطة">Audio recording of the environment</li>
+                    <li data-en="AI-flagged suspicious behaviors with timestamps" data-ar="سلوكيات مشتبهة مُعلّمة بالذكاء الاصطناعي مع الأوقات">AI-flagged suspicious behaviors with timestamps</li>
+                    <li data-en="Suspicion level score per student" data-ar="درجة الاشتباه لكل طالب">Suspicion level score per student</li>
+                </ul>
+            </div>
+            <div class="card gold-accent">
+                <h3><span class="icon">&#x1F4DD;</span> <span data-en="Important Notes" data-ar="ملاحظات مهمة">Important Notes</span></h3>
+                <ul>
+                    <li><strong data-en="You decide" data-ar="أنت تقرر">You decide</strong> <span data-en="— Proctorio flags behavior but YOU make all integrity determinations" data-ar="— Proctorio يُنبّه عن السلوكيات لكن أنت تتخذ جميع قرارات النزاهة">— Proctorio flags behavior but YOU make all integrity determinations</span></li>
+                    <li data-en="Flags are configurable — adjust sensitivity based on your exam type" data-ar="التنبيهات قابلة للضبط — عدّل الحساسية بناءً على نوع اختبارك">Flags are configurable — adjust sensitivity based on your exam type</li>
+                    <li data-en="Review the high-suspicion students first to save time" data-ar="راجع الطلبة ذوي الاشتباه العالي أولاً لتوفير الوقت">Review the high-suspicion students first to save time</li>
+                    <li data-en="All data is encrypted and only accessible by authorized KU personnel" data-ar="جميع البيانات مشفرة ومتاحة فقط للمخولين في جامعة الكويت">All data is encrypted and only accessible by authorized KU personnel</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="alert alert-warning">
+            <span class="alert-icon">&#x1F4A1;</span>
+            <div><strong data-en="Recommendation:" data-ar="توصية:">Recommendation:</strong> <span data-en="Start with moderate settings (webcam + screen recording) for your first proctored exam. You can increase restrictions later based on your experience. Always create a practice quiz for students to test their setup." data-ar="ابدأ بإعدادات معتدلة (كاميرا + تسجيل شاشة) لأول اختبار مراقب. يمكنك زيادة القيود لاحقاً بناءً على تجربتك. أنشئ دائماً اختباراً تجريبياً للطلبة لاختبار إعداداتهم.">Start with moderate settings (webcam + screen recording) for your first proctored exam. You can increase restrictions later based on your experience. Always create a practice quiz for students to test their setup.</span></div>
+        </div>
+
+        <h2 class="section-heading">
+            <span data-en="Monitoring Options Reference" data-ar="مرجع خيارات المراقبة">Monitoring Options Reference</span>
+        </h2>
+
+        <div class="card">
+            <table class="req-table">
+                <thead>
+                    <tr>
+                        <th data-en="Feature" data-ar="الميزة">Feature</th>
+                        <th data-en="Description" data-ar="الوصف">Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td data-en="Screen Recording" data-ar="تسجيل الشاشة">Screen Recording</td><td data-en="Records what appears on the student's screen during the exam" data-ar="يسجل ما يظهر على شاشة الطالب أثناء الاختبار">Records what appears on the student's screen during the exam</td></tr>
+                    <tr><td data-en="Webcam Recording" data-ar="تسجيل الكاميرا">Webcam Recording</td><td data-en="Records video of the student throughout the exam" data-ar="يسجل فيديو للطالب طوال الاختبار">Records video of the student throughout the exam</td></tr>
+                    <tr><td data-en="Audio Recording" data-ar="تسجيل الصوت">Audio Recording</td><td data-en="Records ambient audio for noise detection" data-ar="يسجل الصوت المحيط لكشف الضوضاء">Records ambient audio for noise detection</td></tr>
+                    <tr><td data-en="Face Detection" data-ar="كشف الوجه">Face Detection</td><td data-en="Detects if a face is present (not recognition — does not identify who)" data-ar="يكشف وجود وجه (ليس تعرّف — لا يحدد الهوية)">Detects if a face is present (not recognition — does not identify who)</td></tr>
+                    <tr><td data-en="Desk Scan" data-ar="مسح المكتب">Desk Scan</td><td data-en="Periodic random prompts for student to show their desk/surroundings" data-ar="طلبات عشوائية دورية لإظهار المكتب والمحيط">Periodic random prompts for student to show their desk/surroundings</td></tr>
+                    <tr><td data-en="Tab/App Switching" data-ar="تبديل التبويبات/التطبيقات">Tab/App Switching</td><td data-en="Flags when student switches away from the exam tab" data-ar="يُنبّه عند تبديل الطالب بعيداً عن تبويب الاختبار">Flags when student switches away from the exam tab</td></tr>
+                    <tr><td data-en="ID Verification" data-ar="التحقق من الهوية">ID Verification</td><td data-en="Requires student to show photo ID to the camera before starting" data-ar="يتطلب من الطالب إظهار هوية بصورة قبل البدء">Requires student to show photo ID to the camera before starting</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ==================== PROCTORIO — FAQ ==================== -->
+    <div class="content-section" data-tool="proctorio" data-role="faq">
+
+        <h2 class="section-heading">
+            <span data-en="Frequently Asked Questions — Proctorio" data-ar="الأسئلة الشائعة — Proctorio">Frequently Asked Questions — Proctorio</span>
+        </h2>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                <span data-en="Is Proctorio spyware?" data-ar="هل Proctorio برنامج تجسس؟">Is Proctorio spyware?</span>
+                <span class="arrow">&#x25BC;</span>
+            </button>
+            <div class="faq-answer"><div class="faq-answer-inner" data-en="No. Proctorio is a Chrome extension that only activates during proctored exams. It does not run in the background, access your personal files, or collect data outside of exam sessions. All permissions are transparently shown when you install the extension." data-ar="لا. Proctorio إضافة Chrome تعمل فقط أثناء الاختبارات المراقبة. لا تعمل في الخلفية ولا تصل إلى ملفاتك الشخصية ولا تجمع بيانات خارج جلسات الاختبار. جميع الأذونات تُعرض بشفافية عند تثبيت الإضافة.">No. Proctorio is a Chrome extension that only activates during proctored exams. It does not run in the background, access your personal files, or collect data outside of exam sessions. All permissions are transparently shown when you install the extension.</div></div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                <span data-en="Does Proctorio use facial recognition?" data-ar="هل يستخدم Proctorio التعرف على الوجه؟">Does Proctorio use facial recognition?</span>
+                <span class="arrow">&#x25BC;</span>
+            </button>
+            <div class="faq-answer"><div class="faq-answer-inner" data-en="No. Proctorio uses face detection (detecting whether a face is present) but does NOT use facial recognition (identifying who the face belongs to). It also does not use eye tracking or keystroke fingerprinting." data-ar="لا. يستخدم Proctorio كشف الوجه (الكشف عن وجود وجه) لكن لا يستخدم التعرف على الوجه (تحديد هوية صاحب الوجه). كما لا يستخدم تتبع العين أو بصمة ضغطات المفاتيح.">No. Proctorio uses face detection (detecting whether a face is present) but does NOT use facial recognition (identifying who the face belongs to). It also does not use eye tracking or keystroke fingerprinting.</div></div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                <span data-en="Do I need a separate Proctorio account?" data-ar="هل أحتاج حساب Proctorio منفصل؟">Do I need a separate Proctorio account?</span>
+                <span class="arrow">&#x25BC;</span>
+            </button>
+            <div class="faq-answer"><div class="faq-answer-inner" data-en="No. Proctorio uses your existing KU Moodle login. There is no separate registration needed. You log into Moodle as usual and the Proctorio extension activates automatically when you start a proctored quiz." data-ar="لا. يستخدم Proctorio تسجيل دخولك في Moodle الخاص بجامعة الكويت. لا حاجة لتسجيل منفصل. سجّل الدخول إلى Moodle كالمعتاد وستُفعّل إضافة Proctorio تلقائياً عند بدء اختبار مراقب.">No. Proctorio uses your existing KU Moodle login. There is no separate registration needed. You log into Moodle as usual and the Proctorio extension activates automatically when you start a proctored quiz.</div></div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                <span data-en="Can I use my phone for the exam?" data-ar="هل يمكنني استخدام هاتفي للاختبار؟">Can I use my phone for the exam?</span>
+                <span class="arrow">&#x25BC;</span>
+            </button>
+            <div class="faq-answer"><div class="faq-answer-inner" data-en="No. Proctorio requires a desktop browser with the Chrome extension installed. Mobile devices and tablets are not supported. You need a laptop or desktop computer with a webcam." data-ar="لا. يتطلب Proctorio متصفح سطح مكتب مع إضافة Chrome. الهواتف والأجهزة اللوحية غير مدعومة. تحتاج كمبيوتر محمول أو مكتبي مع كاميرا.">No. Proctorio requires a desktop browser with the Chrome extension installed. Mobile devices and tablets are not supported. You need a laptop or desktop computer with a webcam.</div></div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                <span data-en="Why does Proctorio block my VPN?" data-ar="لماذا يحظر Proctorio شبكة VPN؟">Why does Proctorio block my VPN?</span>
+                <span class="arrow">&#x25BC;</span>
+            </button>
+            <div class="faq-answer"><div class="faq-answer-inner" data-en="VPNs and proxy services can be used to mask identity or location, which undermines exam integrity. You must disconnect your VPN before starting a proctored exam." data-ar="شبكات VPN والبروكسي يمكن استخدامها لإخفاء الهوية أو الموقع، مما يضعف نزاهة الاختبار. يجب فصل VPN قبل بدء اختبار مراقب.">VPNs and proxy services can be used to mask identity or location, which undermines exam integrity. You must disconnect your VPN before starting a proctored exam.</div></div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                <span data-en="Who can see my exam recording?" data-ar="من يمكنه مشاهدة تسجيل اختباري؟">Who can see my exam recording?</span>
+                <span class="arrow">&#x25BC;</span>
+            </button>
+            <div class="faq-answer"><div class="faq-answer-inner" data-en="Only authorized representatives from Kuwait University can access and view exam recordings. Proctorio uses multi-layer encryption (zero-knowledge, transit, and at-rest). Proctorio staff cannot decrypt or view your recordings." data-ar="فقط الممثلون المخولون من جامعة الكويت يمكنهم الوصول إلى تسجيلات الاختبارات ومشاهدتها. يستخدم Proctorio تشفيراً متعدد الطبقات. موظفو Proctorio لا يستطيعون فك تشفير أو مشاهدة تسجيلاتك.">Only authorized representatives from Kuwait University can access and view exam recordings. Proctorio uses multi-layer encryption (zero-knowledge, transit, and at-rest). Proctorio staff cannot decrypt or view your recordings.</div></div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                <span data-en="What if my exam crashes or freezes?" data-ar="ماذا لو توقف الاختبار أو تجمّد؟">What if my exam crashes or freezes?</span>
+                <span class="arrow">&#x25BC;</span>
+            </button>
+            <div class="faq-answer"><div class="faq-answer-inner" data-en="Close Chrome completely and reopen it. Navigate back to the exam on Moodle — Proctorio should allow you to resume. If the issue persists, use Proctorio's 24/7 live chat (click the shield icon) or contact your instructor." data-ar="أغلق Chrome تماماً وأعد فتحه. عد إلى الاختبار على Moodle — سيسمح لك باستئناف الاختبار. إذا استمرت المشكلة، استخدم الدعم المباشر من Proctorio على مدار الساعة (اضغط أيقونة الدرع) أو تواصل مع المدرس.">Close Chrome completely and reopen it. Navigate back to the exam on Moodle — Proctorio should allow you to resume. If the issue persists, use Proctorio's 24/7 live chat (click the shield icon) or contact your instructor.</div></div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                <span data-en="I'm forced to do a desk scan — is this for every exam?" data-ar="أُجبرت على مسح المكتب — هل هذا لكل اختبار؟">I'm forced to do a desk scan — is this for every exam?</span>
+                <span class="arrow">&#x25BC;</span>
+            </button>
+            <div class="faq-answer"><div class="faq-answer-inner" data-en="No. Desk scans are configured by the instructor per exam. Not all exams will require them." data-ar="لا. مسح المكتب يُضبط من قبل المدرس لكل اختبار. ليست كل الاختبارات تتطلبه.">No. Desk scans are configured by the instructor per exam. Not all exams will require them.</div></div>
+        </div>
+    </div>
+
+</main>
+
+<section class="support-bar">
+    <div class="support-bar-inner">
+        <h2 data-en="Need Help?" data-ar="تحتاج مساعدة؟">Need Help?</h2>
+        <p data-en="Contact KU technical support or reach out to the tool providers directly." data-ar="تواصل مع الدعم الفني لجامعة الكويت أو مع مزودي الأدوات مباشرة.">Contact KU technical support or reach out to the tool providers directly.</p>
+        <div class="support-links">
+            <a href="https://supportme.ku.edu.kw" target="_blank" rel="noopener" class="support-link primary" data-en="KU Technical Support" data-ar="الدعم الفني للجامعة">KU Technical Support</a>
+            <a href="mailto:support.moodle@ku.edu.kw" class="support-link secondary">support.moodle@ku.edu.kw</a>
+            <a href="mailto:support@proctorio.com" class="support-link secondary" data-en="Proctorio Support" data-ar="دعم Proctorio">Proctorio Support</a>
+            <a href="../" class="support-link secondary" data-en="&#x1F4DA; Knowledge Hub" data-ar="&#x1F4DA; مركز المعرفة">&#x1F4DA; Knowledge Hub</a>
+        </div>
+    </div>
+</section>
+
+<footer class="site-footer">
+    <span data-en="&copy; 2026 Kuwait University — AVPIT. All rights reserved. | <a href='../' style='color:var(--ku-sky);'>Back to Knowledge Hub</a>" data-ar="&copy; 2026 جامعة الكويت — قطاع نائب مدير الجامعة لتكنولوجيا المعلومات. جميع الحقوق محفوظة. | <a href='../' style='color:var(--ku-sky);'>العودة إلى مركز المعرفة</a>">&copy; 2026 Kuwait University — AVPIT. All rights reserved. | <a href="../" style="color:var(--ku-sky);">Back to Knowledge Hub</a></span>
+</footer>
+
+<script>
+    // State
+    var currentLang = 'en';
+    var currentTool = 'respondus';
+    var currentRole = 'student';
+
+    // Sanitize HTML using DOMPurify (loaded via CDN)
+    function safeSetContent(el, html) {
+        if (typeof DOMPurify !== 'undefined') {
+            el.innerHTML = DOMPurify.sanitize(html, { ALLOWED_TAGS: ['span', 'strong', 'em', 'br', 'a'], ALLOWED_ATTR: ['href', 'target', 'rel'] });
+        } else {
+            el.textContent = html.replace(/<[^>]*>/g, '');
+        }
+    }
+
+    // Language switching
+    function setLang(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+        document.querySelectorAll('.lang-btn').forEach(function(btn) {
+            btn.classList.toggle('active', btn.textContent.trim() === (lang === 'en' ? 'English' : 'العربية'));
+        });
+
+        document.querySelectorAll('[data-' + lang + ']').forEach(function(el) {
+            var text = el.getAttribute('data-' + lang);
+            if (text) { safeSetContent(el, text); }
+        });
+
+        document.title = lang === 'ar'
+            ? 'دليل الاختبارات عن بُعد | جامعة الكويت'
+            : 'Remote Exam Guide | Kuwait University';
+    }
+
+    // Tool selection
+    function selectTool(tool) {
+        currentTool = tool;
+        document.querySelectorAll('.tool-card').forEach(function(card) {
+            card.classList.toggle('active', card.id === 'tool-' + tool);
+        });
+        updateVisibleSection();
+    }
+
+    // Role selection
+    function selectRole(role) {
+        currentRole = role;
+        document.querySelectorAll('.role-tab').forEach(function(tab) {
+            var match = tab.getAttribute('onclick').match(/'(\w+)'/);
+            if (match) { tab.classList.toggle('active', match[1] === role); }
+        });
+        updateVisibleSection();
+    }
+
+    // Section visibility
+    function updateVisibleSection() {
+        document.querySelectorAll('.content-section').forEach(function(section) {
+            var matchTool = section.getAttribute('data-tool') === currentTool;
+            var matchRole = section.getAttribute('data-role') === currentRole;
+            section.classList.toggle('visible', matchTool && matchRole);
+        });
+    }
+
+    // FAQ accordion
+    function toggleFaq(btn) {
+        var item = btn.closest('.faq-item');
+        var answer = item.querySelector('.faq-answer');
+        var isOpen = item.classList.contains('open');
+
+        document.querySelectorAll('.faq-item.open').forEach(function(openItem) {
+            openItem.classList.remove('open');
+            openItem.querySelector('.faq-answer').style.maxHeight = null;
+        });
+
+        if (!isOpen) {
+            item.classList.add('open');
+            answer.style.maxHeight = answer.scrollHeight + 'px';
+        }
+    }
+</script>
+
+</body>
+</html>
